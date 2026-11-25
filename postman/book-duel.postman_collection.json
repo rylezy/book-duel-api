@@ -1,8 +1,8 @@
 {
   "info": {
     "_postman_id": "43c70573-99b6-4d09-bc2b-abb854f199d5",
-    "name": "Book Duel API - Authentication and Existing Modules",
-    "description": "Run the complete collection in order after npm run db:reset. Login requests save tokens automatically. Each request name starts with its expected HTTP status; failing cases end with the expected error code. Collection-level scripts assert these expectations and check that password fields are absent. Uses the current account, question-set, session and player endpoints. Full gameplay will be added later.",
+    "name": "Book Duel API - 71 Requests - Fixed Order",
+    "description": "Run the complete collection from the login folder. All question-set requests are in one folder: Q01 creates the fixture, Q06 creates another set, QL01-QL09 check lists, and Q09 deletes the fixture last. Each list request carries its own assertions. This version has 71 requests and retains the existing authentication, session and player tests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -75,12 +75,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-9000\",\"password\":\"{{demoPassword}}\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -120,12 +131,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-0001\",\"password\":\"{{demoPassword}}\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -149,12 +171,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-0002\",\"password\":\"{{demoPassword}}\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -177,12 +210,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-1005\",\"password\":\"{{demoPassword}}\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -205,12 +249,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-1002\",\"password\":\"{{demoPassword}}\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -232,18 +287,29 @@
     },
     {
       "name": "02 Accounts and permissions",
-      "auth": {"type": "noauth"},
+      "auth": {
+        "type": "noauth"
+      },
       "item": [
         {
           "name": "201 | A01 Register ignores requested ADMIN role",
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/register",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"{{newSchoolId}}\",\"full_name\":\"Demo Reader\",\"email\":\"{{newEmail}}\",\"password\":\"{{demoPassword}}\",\"role\":\"ADMIN\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -265,11 +331,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/register",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"{{newSchoolId}}\",\"full_name\":\"Demo Reader\",\"email\":\"duplicate.id.{{runId}}@bookduel.test\",\"password\":\"{{demoPassword}}\",\"role\":\"ADMIN\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -278,11 +353,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/register",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"{{newSchoolId2}}\",\"full_name\":\"Demo Reader\",\"email\":\"{{newEmail}}\",\"password\":\"{{demoPassword}}\",\"role\":\"ADMIN\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -291,11 +375,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/register",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"{{newSchoolId3}}\",\"full_name\":\"Demo Reader\",\"email\":\"weak.{{runId}}@bookduel.test\",\"password\":\"abc\",\"role\":\"ADMIN\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -304,11 +397,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-0001\",\"password\":\"Wrong-Pass-2026\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -328,11 +430,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"2099-9999\",\"password\":\"Wrong-Pass-2026\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -352,11 +463,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/auth/login",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"school_id\":\"{{newSchoolId}}\",\"password\":\"{{demoPassword}}\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -383,7 +503,13 @@
             "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{registeredToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{registeredToken}}",
+                  "type": "string"
+                }
+              ]
             }
           },
           "event": [
@@ -404,7 +530,9 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/auth/me",
-            "auth": {"type": "noauth"}
+            "auth": {
+              "type": "noauth"
+            }
           }
         },
         {
@@ -414,7 +542,13 @@
             "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{tamperedToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tamperedToken}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -423,8 +557,15 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/auth/me",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "X-Demo-User", "value": "2099-0001"}]
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "X-Demo-User",
+                "value": "2099-0001"
+              }
+            ]
           }
         },
         {
@@ -434,7 +575,13 @@
             "url": "{{baseUrl}}/users",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{playerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -445,7 +592,13 @@
             "url": "{{baseUrl}}/users",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{hostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{hostToken}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         },
@@ -456,7 +609,13 @@
             "url": "{{baseUrl}}/users",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{adminToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
             }
           },
           "event": [
@@ -479,13 +638,28 @@
             "url": "{{baseUrl}}/users/not-an-id/role",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{playerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"role\":\"OWNER\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -496,13 +670,28 @@
             "url": "{{baseUrl}}/users/{{adminId}}/role",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{adminToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"role\":\"PLAYER\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -513,13 +702,28 @@
             "url": "{{baseUrl}}/users/{{registeredUserId}}/role",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{adminToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"role\":\"OWNER\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -530,13 +734,28 @@
             "url": "{{baseUrl}}/users/2147483647/role",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{adminToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"role\":\"HOST\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -547,13 +766,28 @@
             "url": "{{baseUrl}}/users/{{registeredUserId}}/role",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{adminToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"role\":\"HOST\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -575,7 +809,13 @@
             "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{registeredToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{registeredToken}}",
+                  "type": "string"
+                }
+              ]
             }
           },
           "event": [
@@ -597,13 +837,28 @@
             "url": "{{baseUrl}}/users/{{registeredUserId}}/role",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{adminToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{adminToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"role\":\"PLAYER\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -625,7 +880,13 @@
             "url": "{{baseUrl}}/auth/me",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{registeredToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{registeredToken}}",
+                  "type": "string"
+                }
+              ]
             }
           },
           "event": [
@@ -650,11 +911,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/question-sets",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\"title\":\"Philippine Literature\"}",
-              "options": {"raw": {"language": "json"}}
+              "raw": "{\n  \"title\": \"Philippine Literature {{runId}}\",\n  \"description\": \"Question-set list tests\",\n  \"subject\": \"Literature\",\n  \"grade_level\": \"College\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -674,11 +944,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/question-sets",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"ab\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -687,11 +966,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/question-sets",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"ab\"",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -700,12 +988,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/question-sets",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"Philippine Literature\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -716,13 +1015,28 @@
             "url": "{{baseUrl}}/question-sets",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{playerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"Philippine Literature\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -731,11 +1045,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/question-sets",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"Owner field test\",\"host_id\":99}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -757,13 +1080,28 @@
             "url": "{{baseUrl}}/question-sets/{{setId}}",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{otherHostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherHostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"Hijack\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -773,6 +1111,789 @@
             "method": "GET",
             "url": "{{baseUrl}}/question-sets/2147483647"
           }
+        },
+        {
+          "name": "200 | QL01 Page one",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?page=1&limit=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | QL02 Page two",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?page=2&limit=1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | QL03 Search",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?q={{runId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | QL04 Filters",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?subject=Literature&grade_level=College&limit=50&sort=question_set_id&order=desc"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | QL05 Sort descending",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?sort=question_set_id&order=desc&limit=50"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | QL06 No matches",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?q=no-match-{{runId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 | QL07 Invalid sort | VALIDATION_FAILED",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?sort=password_hash"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 | QL08 Invalid page | VALIDATION_FAILED",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?page=0"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 | QL09 Invalid limit | VALIDATION_FAILED",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/question-sets?limit=51"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "  // The existing collection script checks status and error responses.",
+                  "  if (pm.response.code !== 200) return;",
+                  "",
+                  "  const result = pm.response.json();",
+                  "  const { data, meta } = result;",
+                  "  const caseId = pm.info.requestName.split(' | ')[1].split(' ')[0];",
+                  "  const hostId = Number(pm.collectionVariables.get('hostId'));",
+                  "  const setId = Number(pm.collectionVariables.get('setId'));",
+                  "",
+                  "  pm.test('Response has data and pagination metadata', () => {",
+                  "    pm.expect(Array.isArray(data)).to.eql(true);",
+                  "    pm.expect(['page', 'limit', 'total', 'pages'].every(",
+                  "      key => Number.isInteger(meta[key])",
+                  "    )).to.eql(true);",
+                  "    pm.expect(meta.pages).to.eql(Math.ceil(meta.total / meta.limit));",
+                  "    pm.expect(data.length <= meta.limit && meta.total >= data.length).to.eql(true);",
+                  "  });",
+                  "",
+                  "  pm.test('Every returned set belongs to this host', () => {",
+                  "    pm.expect(data.every(set => set.host_id === hostId)).to.eql(true);",
+                  "  });",
+                  "",
+                  "  if (caseId === 'QL01') {",
+                  "    pm.test('Page one returns one set', () => {",
+                  "      pm.expect(meta.page).to.eql(1);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "    });",
+                  "    if (data[0]) pm.collectionVariables.set('firstListId', data[0].id);",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL02') {",
+                  "    pm.test('Page two returns a different set', () => {",
+                  "      pm.expect(meta.page).to.eql(2);",
+                  "      pm.expect(meta.limit).to.eql(1);",
+                  "      pm.expect(data.length).to.eql(1);",
+                  "      pm.expect(data[0].id === Number(pm.collectionVariables.get('firstListId'))).to.eql(false);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL03') {",
+                  "    pm.test('Search finds the set created in this run', () => {",
+                  "      pm.expect(meta.total).to.eql(1);",
+                  "      pm.expect(data.map(set => set.id)).to.eql([setId]);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL04') {",
+                  "    pm.test('Both filters apply and include our test set', () => {",
+                  "      pm.expect(data.some(set => set.id === setId)).to.eql(true);",
+                  "      pm.expect(data.every(set => set.subject === 'Literature' && set.grade_level === 'College')).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL05') {",
+                  "    pm.test('IDs are sorted from highest to lowest', () => {",
+                  "      pm.expect(data.length >= 2).to.eql(true);",
+                  "      pm.expect(data.every((set, index) => index === 0 || data[index - 1].id > set.id)).to.eql(true);",
+                  "    });",
+                  "  }",
+                  "",
+                  "  if (caseId === 'QL06') {",
+                  "    pm.test('No matches return an empty page', () => {",
+                  "      pm.expect(data).to.eql([]);",
+                  "      pm.expect(meta.total).to.eql(0);",
+                  "      pm.expect(meta.pages).to.eql(0);",
+                  "    });",
+                  "  }",
+                  "})();"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "204 | Q09 Delete own unused set",
@@ -791,11 +1912,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/question-sets",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"title\":\"Session test set\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -815,11 +1945,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"question_set_id\":{{sessionSetId}}}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -841,11 +1980,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"question_set_id\":\"x\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -856,13 +2004,28 @@
             "url": "{{baseUrl}}/sessions",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{otherHostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherHostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"question_set_id\":{{sessionSetId}}}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -873,13 +2036,28 @@
             "url": "{{baseUrl}}/sessions",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{playerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"question_set_id\":{{sessionSetId}}}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -888,7 +2066,9 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/sessions/{{sessionCode}}",
-            "auth": {"type": "noauth"}
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -907,11 +2087,20 @@
           "request": {
             "method": "PATCH",
             "url": "{{baseUrl}}/sessions/{{sessionCode}}",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"status\":\"playing\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -931,11 +2120,20 @@
           "request": {
             "method": "PATCH",
             "url": "{{baseUrl}}/sessions/{{sessionCode}}",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"status\":\"playing\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -944,11 +2142,20 @@
           "request": {
             "method": "PATCH",
             "url": "{{baseUrl}}/sessions/{{sessionCode}}",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"status\":\"ended\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -969,7 +2176,9 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/sessions/{{missingCode}}",
-            "auth": {"type": "noauth"}
+            "auth": {
+              "type": "noauth"
+            }
           }
         }
       ]
@@ -994,13 +2203,28 @@
             "url": "{{baseUrl}}/sessions",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{hostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{hostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"question_set_id\":{{sessionSetId}}}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1020,11 +2244,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Bea\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1048,11 +2281,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Bea\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1075,13 +2317,28 @@
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{secondPlayerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Bea\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1090,11 +2347,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"a\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1103,12 +2369,23 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
-            "auth": {"type": "noauth"},
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Reader Two\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1117,7 +2394,9 @@
           "request": {
             "method": "GET",
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
-            "auth": {"type": "noauth"}
+            "auth": {
+              "type": "noauth"
+            }
           },
           "event": [
             {
@@ -1139,13 +2418,28 @@
             "url": "{{baseUrl}}/sessions/{{gameA}}",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{hostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{hostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"status\":\"playing\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1156,13 +2450,28 @@
             "url": "{{baseUrl}}/sessions",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{hostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{hostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"question_set_id\":{{sessionSetId}}}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1182,11 +2491,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions/{{gameB}}/players",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Bea\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1195,11 +2513,20 @@
           "request": {
             "method": "POST",
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Bea\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           },
           "event": [
@@ -1222,13 +2549,28 @@
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{secondPlayerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Reader Two\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1239,13 +2581,28 @@
             "url": "{{baseUrl}}/sessions/{{gameA}}",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{hostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{hostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"status\":\"ended\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1256,13 +2613,28 @@
             "url": "{{baseUrl}}/sessions/{{gameA}}/players",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{secondPlayerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Reader Two\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1273,13 +2645,28 @@
             "url": "{{baseUrl}}/sessions/{{missingCode}}/players",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{secondPlayerToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"nickname\":\"Reader Two\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         },
@@ -1290,13 +2677,28 @@
             "url": "{{baseUrl}}/sessions/{{gameB}}",
             "auth": {
               "type": "bearer",
-              "bearer": [{"key": "token", "value": "{{hostToken}}", "type": "string"}]
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{hostToken}}",
+                  "type": "string"
+                }
+              ]
             },
-            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\"status\":\"ended\"}",
-              "options": {"raw": {"language": "json"}}
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
           }
         }

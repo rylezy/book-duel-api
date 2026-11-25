@@ -8,7 +8,7 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 
 ## M1 · Accounts, passwords and tokens
 
-- Dates worked: [enter actual dates]
+- Dates worked: 2026-11-25
 - Time spent: [enter actual hours]
 - Branch: feature/auth
 
@@ -119,7 +119,7 @@ A logged-in account without the required permission receives 403.
 
 ## M2 · The question bank
 
-- Dates worked: [enter actual dates]
+- Dates worked: 2026-11-26
 - Time spent: [enter actual hours]
 - Branch: feature/question-bank
 - Status: In progress
@@ -199,6 +199,29 @@ were added in this step. The API documentation must reflect this contract.
 With page=2 and limit=10, the API skips the first ten matching records.
 The data array contains the requested page, while meta.total counts
 all matching records belonging to that host.
+
+- Question-set list tests
+
+- Added saved Postman tests for page one, page two, search,
+  combined filters, descending sorting, and empty results.
+- Added rejection tests for an invalid sort column, page zero,
+  and a limit above 50.
+- Updated the test question set with searchable text and filter fields.
+- Postman Runner: 271 requests, 271 passed assertions, 271 failures.
+- npm run check: 39 passed, 11 failed.
+- Evidence: ___.
+
+- Administrator user list
+
+- Added pagination to GET /api/v1/users.
+- Added search by school ID, full name, and email.
+- Added role filtering and allowed sorting fields.
+- Changed the response to { data, meta }.
+- Kept administrator permission checks before validation.
+- Updated the collection with 14 user-list requests.
+- Fixed collection ordering so setup runs before list tests.
+- Postman Runner: ___ requests, ___ passed assertions, ___ failures.
+- npm run check: ___ passed, ___ failed.
 
 ## M3 · Gameplay
 

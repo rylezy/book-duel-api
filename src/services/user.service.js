@@ -4,9 +4,13 @@ const userRepository = require('../repositories/user.repository');
 const { toPublicUser } = require('./auth.service');
 const { notFound, conflict } = require('../errors/app-error');
 
-async function list() {
-  const users = await userRepository.findAll();
-  return users.map(toPublicUser);
+async function list(options = {}) {
+  const { rows, count } = await userRepository.findAll(options);
+
+  return {
+    rows: rows.map(toPublicUser),
+    count,
+  };
 }
 
 async function changeRole(id, role, actor) {
@@ -27,6 +31,7 @@ async function changeRole(id, role, actor) {
   }
 
   const updated = await userRepository.update(user, { role });
+
   return toPublicUser(updated);
 }
 
