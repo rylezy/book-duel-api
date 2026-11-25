@@ -223,6 +223,23 @@ all matching records belonging to that host.
 - Postman Runner: ___ requests, ___ passed assertions, ___ failures.
 - npm run check: ___ passed, ___ failed.
 
+- Session player list
+
+- Added pagination to GET /api/v1/sessions/:code/players.
+- Added nickname search and elimination filtering.
+- Added allowed sorting fields with a stable player-ID tie-breaker.
+- Changed the response to { data, meta }.
+- Limited each list to players from the requested session.
+- Updated Postman P07 and added player-list tests.
+- Postman Runner: ___ requests, ___ passed assertions, ___ failures.
+- npm run check: ___ passed, ___ failed.
+
+- Question and choice models
+
+- Added models for the existing questions and choices tables.
+- Connected question sets to questions, and questions to choices.
+- Model-load check result: ___.
+
 ## M3 · Gameplay
 
 ## M4 · Automated tests and server preparation
