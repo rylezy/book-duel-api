@@ -18,5 +18,10 @@ router.patch('/:code', requireUser('HOST'),
 // Players are part of a game, so their URLs sit under it.
 router.post('/:code/players', requireUser(),
   playerRules.joinRules, validate, playerController.join);
-router.get('/:code/players', playerRules.codeParam, validate, playerController.list);
+router.get(
+  '/:code/players',
+  playerRules.listRules,
+  validate,
+  playerController.list
+);
 module.exports = router;
