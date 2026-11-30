@@ -390,6 +390,20 @@ Automatic checker verification:
 
 ## M5 · API documentation and deployment
 
+- Published Swagger UI at `/api/v1/docs/`.
+- Published OpenAPI JSON at `/api/v1/openapi.json`.
+- Documented 27 operations, including authentication, users,
+  question sets, questions, cover uploads, sessions, and gameplay.
+- Added five documentation tests covering metadata, operation
+  completeness, internal references, authentication schemes,
+  and public Swagger UI access.
+
+Actual results:
+- npm test: 13 test suites passed; 76 tests passed; 0 failed.
+- Automatic check before adding documentation tests:
+  48 passed; 5 failed. All documentation checks passed.
+- Remaining work: live deployment and portfolio documents.
+
 ## M6 · The SE1 portfolio and the release
 
 ## M7 · The Test Report
