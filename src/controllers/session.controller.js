@@ -1,3 +1,5 @@
+'use strict';
+
 const { matchedData } = require('express-validator');
 const sessionService = require('../services/session.service');
 
@@ -15,19 +17,46 @@ function toJson(s) {
 }
 
 async function create(req, res) {
-  const data = matchedData(req, { locations: ['body'] });
-  const session = await sessionService.create(data, req.user);
+  const data = matchedData(req, {
+    locations: ['body'],
+  });
+
+  const session = await sessionService.create(
+    data,
+    req.user
+  );
+
   res.status(201).json(toJson(session));
 }
 
 async function get(req, res) {
   const { code } = matchedData(req);
-  res.json(toJson(await sessionService.findOrFail(code)));
+
+  res.json(
+    toJson(await sessionService.findOrFail(code))
+  );
 }
 
 async function changeStatus(req, res) {
-  const { code, status } = matchedData(req);
-  res.json(toJson(await sessionService.changeStatus(code, status, req.user)));
+  const {
+    code,
+    status,
+    current_position,
+  } = matchedData(req);
+
+  const session = await sessionService.changeStatus(
+    code,
+    status,
+    req.user,
+    current_position
+  );
+
+  res.json(toJson(session));
 }
 
-module.exports = { create, get, changeStatus, toJson };
+module.exports = {
+  create,
+  get,
+  changeStatus,
+  toJson,
+};

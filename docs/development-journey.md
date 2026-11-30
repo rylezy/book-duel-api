@@ -301,7 +301,38 @@ I regenerated the collection using the project-relative upload
 fixture paths. The collection now passes both Postman Runner
 and the automatic fresh-database check.
 ## M3 · Gameplay
+### November 30, 2026 — Week 13, M3: Gameplay
 
+I implemented current-question retrieval, answer submission,
+server-controlled timing and scoring, HP damage, round
+advancement, and a leaderboard with shared ranks.
+
+Answer requests accept only question_id and choice_id.
+Duplicate answers are rejected. Answers, score increments,
+and HP changes are saved in one transaction.
+
+The collection plays a two-question game with two players,
+finishes it, and checks that /results includes both players
+as completed.
+
+During testing, gameplay requests returned NOT_FOUND because
+the new endpoints were missing from session.routes.js.
+I registered the routes and restarted the API.
+
+Postman Runner result:
+- Collection: 193 requests
+- Passed assertions: 699
+- Failed assertions: 0
+- Errors: 0
+- Evidence: docs/evidence/m3-postman-pass.png
+
+Fresh-database verification:
+- Section I passed: 193 requests, 699 tests, 0 failed.
+- Section J passed: game 495052 had two completed players.
+- ReaderOne and ReaderTwo shared rank 1.
+- Overall checker: 40 passed, 10 failed.
+- Remaining failures concern automated tests, CORS,
+  documentation, deployment, and portfolio requirements.
 ## M4 · Automated tests and server preparation
 
 ## M5 · API documentation and deployment

@@ -142,3 +142,61 @@ The Postman collection is in `/postman`. Run `npm run db:reset`, then run the co
 | `2099-0001` | HOST |
 | `2099-0002` | HOST |
 | `2099-1001` through `2099-1005` | PLAYER |
+
+
+## Book Duel gameplay rules
+
+- A game supports 1–10 players.
+- The host can start after at least one question and one player exist.
+- Players start with 5 HP.
+- Questions run in their stored position order.
+- The server stores each round's started_at and deadline_at.
+- A correct answer before the deadline earns 100 points.
+- A wrong answer earns 0 points and removes 1 HP.
+- A missing answer earns 0 points and removes up to 2 HP when
+  the expired round closes. HP cannot fall below zero.
+- Answers arriving at or after the deadline are rejected.
+- Players with zero HP are eliminated and cannot answer again.
+- Answer requests contain only question_id and choice_id.
+- One answer is allowed per player per round.
+- The current-question response never includes is_correct.
+- Answer insertion, score increment and HP changes use one transaction.
+- Gameplay transactions lock the session to serialize concurrent writes.
+
+### Host controls
+
+PATCH /sessions/:code accepts one of:
+
+- {"status":"playing"} to start the first round.
+- {"current_position":2} to advance to round two.
+- {"status":"ended"} to close the game.
+
+current_position is the one-based round number, not a question ID.
+The host cannot skip rounds. Advancement requires all remaining
+players to answer or the round deadline to pass.
+
+When advancing, a game with multiple players ends if at most one
+player remains alive. Otherwise, the next question opens.
+
+After the last question, the host closes the game. A completed
+last round produces the questions_ran_out ending.
+
+Ending before the remaining answers or deadline voids the unfinished
+round and records host_ended. A host-aborted game has no winners.
+
+### Results and rankings
+
+Leaderboards sort by score. Equal scores share a rank, using
+competition ranking: 1, 2, 2, 4.
+
+For a natural ending, surviving players with the highest score
+are winners. Tied surviving leaders can share the win.
+
+A player is completed in Hub results when:
+1. The game ended through questions_ran_out or last_player_standing.
+2. At least one nonvoid round exists.
+3. The player submitted an answer in every nonvoid round issued
+   during that game.
+
+Wrong submitted answers count toward completion. Timeout records
+do not. A host-aborted game does not mark players as completed.
