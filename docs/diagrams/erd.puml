@@ -1,0 +1,178 @@
+@startuml
+top to bottom direction
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam linetype ortho
+skinparam dpi 150
+
+title Book Duel API - Entity Relationship Diagram
+
+entity "users" as users {
+  * user_id : integer <<PK>>
+  --
+  * school_id : varchar(20) <<UQ>>
+  username : varchar(40) <<UQ>>
+  * email : varchar(255) <<UQ>>
+  password_hash : varchar(60)
+  * role : varchar(20)
+  * created_at : timestamptz
+  * full_name : varchar(100)
+}
+
+entity "question_sets" as sets {
+  * question_set_id : integer <<PK>>
+  --
+  * host_id : integer <<FK>>
+  * title : varchar(80)
+  description : varchar(255)
+  subject : varchar(60)
+  grade_level : varchar(30)
+  * created_at : timestamptz
+  cover_url : varchar(255)
+}
+
+entity "questions" as questions {
+  * question_id : integer <<PK>>
+  --
+  * question_set_id : integer <<FK>>
+  * text : text
+  * type : varchar(15)
+  * time_limit_sec : smallint
+  * position : smallint
+}
+
+entity "choices" as choices {
+  * choice_id : integer <<PK>>
+  --
+  * question_id : integer <<FK>>
+  * text : varchar(120)
+  * position : smallint
+  * is_correct : boolean
+}
+
+entity "sessions" as sessions {
+  * session_id : integer <<PK>>
+  --
+  * host_id : integer <<FK>>
+  * question_set_id : integer <<FK>>
+  * join_code : varchar(6) <<UQ>>
+  * status : varchar(10)
+  end_reason : varchar(25)
+  * created_at : timestamptz
+  started_at : timestamptz
+  ended_at : timestamptz
+}
+
+entity "session_players" as players {
+  * session_player_id : integer <<PK>>
+  --
+  * session_id : integer <<FK>>
+  * user_id : integer <<FK>>
+  * nickname : varchar(20)
+  * hp : smallint
+  * score : integer
+  * is_eliminated : boolean
+  * is_winner : boolean
+  * joined_at : timestamptz
+}
+
+entity "rounds" as rounds {
+  * round_id : integer <<PK>>
+  --
+  * session_id : integer <<FK>>
+  * question_id : integer <<FK>>
+  * round_no : smallint
+  * status : varchar(6)
+  * is_voided : boolean
+  * started_at : timestamptz
+  * deadline_at : timestamptz
+  closed_at : timestamptz
+}
+
+entity "answers" as answers {
+  * answer_id : integer <<PK>>
+  --
+  * round_id : integer <<FK>>
+  * session_player_id : integer <<FK>>
+  choice_id : integer <<FK>>
+  * is_correct : boolean
+  * damage_taken : smallint
+  * score_earned : integer
+  answered_at : timestamptz
+}
+
+users ||--o{ sets : owns
+users ||--o{ sessions : hosts
+users ||--o{ players : joins through
+
+sets ||--o{ questions : contains
+sets ||--o{ sessions : supplies
+
+questions ||--o{ choices : offers
+questions ||--o{ rounds : appears in
+
+sessions ||--o{ players : contains
+sessions ||--o{ rounds : contains
+
+players ||--o{ answers : receives
+rounds ||--o{ answers : records
+choices |o--o{ answers : selected choice
+
+note bottom of questions
+  UNIQUE:
+  (question_set_id, position)
+
+  Time limit: 5 to 60 seconds
+  Position: 1 to 50
+end note
+
+note bottom of choices
+  UNIQUE:
+  (question_id, position)
+
+  Position: 0 to 3
+end note
+
+note bottom of players
+  UNIQUE:
+  (session_id, user_id)
+  (session_id, nickname)
+
+  HP: 0 to 5
+  Score: nonnegative
+end note
+
+note bottom of rounds
+  UNIQUE:
+  (session_id, round_no)
+  (session_id, question_id)
+
+  Deadline must follow start time.
+end note
+
+note bottom of answers
+  UNIQUE:
+  (round_id, session_player_id)
+
+  choice_id and answered_at are
+  both NULL for timeout records.
+end note
+
+legend bottom
+  PK = primary key
+  FK = foreign key
+  UQ = unique column
+  * = NOT NULL
+
+  Crow's-foot ends represent many.
+  Circles indicate optional participation.
+  Each answer references zero or one choice.
+
+  Composite uniqueness is listed in notes.
+  Full defaults and constraints are in data-dictionary.md.
+endlegend
+
+@enduml
