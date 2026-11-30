@@ -200,3 +200,24 @@ A player is completed in Hub results when:
 
 Wrong submitted answers count toward completion. Timeout records
 do not. A host-aborted game does not mark players as completed.
+
+
+## Running the tests
+
+- Run `npm test` for unit and API tests.
+- Run `npm run test:coverage` for tests with coverage.
+
+Jest uses NODE_ENV=test. Global setup creates and rebuilds
+the separate database ending in _test, applies migrations,
+and loads the test seed data.
+
+Unit tests mock repositories to check service rules without
+database queries. API tests use Supertest and the test
+database to check authentication, permissions, validation,
+question banks, uploads, sessions, players and gameplay.
+
+The suite includes deadline boundaries, duplicate answers,
+shared ranks and completed Hub results.
+
+The minimum required line coverage is 60%.
+The HTML coverage report is at coverage/lcov-report/index.html.
