@@ -358,6 +358,35 @@ Results:
 I also replaced the Render Blueprint placeholders.
 Actual Render deployment is still pending.
 ## M4 · Automated tests and server preparation
+### November 30, 2026 — Week 14, M4: Automated Tests
+
+I added unit tests with mocked repositories and Supertest API
+tests for authentication, accounts, question banks, uploads,
+sessions, players, and gameplay.
+
+The tests use book_duel_test. Global setup rebuilds this
+separate database with migrations and seed data.
+
+Actual npm run test:coverage results:
+- Test suites: 12 passed
+- Tests: 71 passed
+- Statement coverage: 93.59%
+- Branch coverage: 77.63%
+- Function coverage: 96.87%
+- Line coverage: 93.55%
+- Evidence: docs/evidence/m4-jest-coverage.txt
+
+These results exceed the requirements of at least 15 passing
+tests and 60% line coverage.
+
+Automatic checker verification:
+- All section K testing checks passed.
+- Both section L CORS checks passed.
+- 71 tests across 12 files.
+- Line coverage: 93.55%.
+- Overall: 45 passed, 8 failed.
+- Remaining failures: sections M, N and O.
+
 
 ## M5 · API documentation and deployment
 

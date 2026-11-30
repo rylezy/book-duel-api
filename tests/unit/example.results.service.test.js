@@ -1,16 +1,65 @@
 // UNIT tests for the ranking rule of Hub Contract rule 7. rankPlayers is a pure
 // function: no database, no fakes needed.
-const { rankPlayers } = require('../../src/services/results.service');
+'use strict';
 
-const p = (nickname, score, completed = true) => ({ nickname, score, completed });
+jest.mock('../../src/repositories/results.repository', () => ({
+  findFinishedGamePlayers: jest.fn(),
+}));
 
-test('equal scores share a rank, and the next rank skips', () => {
-  const ranked = rankPlayers([p('Rina', 6824), p('Dale', 3900), p('Pao', 3900), p('Ana', 100)]);
-  expect(ranked.map((r) => [r.nickname, r.rank])).toEqual([['Rina', 1], ['Dale', 2], ['Pao', 2], ['Ana', 4]]);
+const {
+  rankPlayers,
+} = require('../../src/services/results.service');
+
+const player = (nickname, score, completed = true) => ({
+  nickname,
+  score,
+  completed,
 });
 
-test('a player who did not complete the game has no rank', () => {
-  const ranked = rankPlayers([p('Rina', 100), p('Lia', 9000, false)]);
-  expect(ranked.find((r) => r.nickname === 'Lia').rank).toBeNull();
-  expect(ranked.find((r) => r.nickname === 'Rina').rank).toBe(1);
+test('Book Duel score ties share a rank and skip the next position', () => {
+  const result = rankPlayers([
+    player('ReaderOne', 200),
+    player('ReaderTwo', 100),
+    player('ReaderThree', 100),
+    player('ReaderFour', 0),
+  ]);
+
+  const ranks = Object.fromEntries(
+    result.map(p => [p.nickname, p.rank])
+  );
+
+  expect(ranks).toEqual({
+    ReaderOne: 1,
+    ReaderTwo: 2,
+    ReaderThree: 2,
+    ReaderFour: 4,
+  });
+});
+
+test('an incomplete high scorer does not take a completed player rank', () => {
+  const result = rankPlayers([
+    player('EarlyExit', 200, false),
+    player('Finisher', 100),
+  ]);
+
+  expect(
+    result.find(p => p.nickname === 'EarlyExit').rank
+  ).toBeNull();
+
+  expect(
+    result.find(p => p.nickname === 'Finisher').rank
+  ).toBe(1);
+});
+
+test('completed players with zero points can share first place', () => {
+  const result = rankPlayers([
+    player('ReaderA', 0),
+    player('ReaderB', 0),
+  ]);
+
+  expect(result.map(p => p.rank)).toEqual([1, 1]);
+});
+
+test('a game with no players has no ranked rows', () => {
+  expect(rankPlayers([])).toEqual([]);
 });
