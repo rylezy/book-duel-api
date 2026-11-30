@@ -240,6 +240,66 @@ all matching records belonging to that host.
 - Connected question sets to questions, and questions to choices.
 - Model-load check result: ___.
 
+- Questions and choices
+
+- Added question create, list, read, edit, and delete endpoints.
+- Added pagination, text search, type filtering, and allowed sorting.
+- Added GET /question-sets/:id?include=questions.
+- Required exactly one correct choice.
+- Required four choices for multiple choice and two for true/false.
+- Saved question and choice changes in one transaction.
+- Blocked changes after a session references the question set.
+- Checked ownership before reading or changing another host's questions.
+- Added 34 Postman requests.
+
+Design decision:
+Choices are managed through the question create/edit endpoints.
+Changing choices requires the complete array and generates new choice IDs.
+This keeps each saved question valid.
+
+Actual results:
+- Postman Runner: ___ requests, ___ passed assertions, ___ failures.
+- npm run check: ___ passed, ___ failed.
+
+### November 30, 2026 — Week 13, M2: Question Bank
+
+I completed the question-bank updates, including server-assigned
+question and choice positions, eager loading, and cover uploads.
+
+Cover uploads accept one PNG or JPEG up to 1 MB. The server
+generates filenames, stores the cover URL, and removes replaced
+covers. Question sets already used by a session reject changes.
+
+During testing, question creation failed and later requests used
+null question IDs. The include request also failed because my
+question service did not export getIncludedSet. I updated the
+service to assign positions and export the required function.
+
+The upload test initially returned COVER_REQUIRED. I corrected
+the Postman file attachment, selected one PNG, and enabled
+Postman's automatic multipart Content-Type header.
+
+Final Postman run:
+- Collection: 156 requests
+- Passed assertions: 581
+- Failed assertions: 0
+- Errors: 0
+- Iterations: 1
+- Evidence: docs/evidence/m2-postman-pass.png
+
+I learned that an early failed setup request can cause many
+later failures, and multipart uploads need both the attached
+file and the correct automatically generated header.
+
+Fresh-database verification:
+- npm run check, section I: passed
+- Requests: 156
+- Tests: 581
+- Failed: 0
+
+I regenerated the collection using the project-relative upload
+fixture paths. The collection now passes both Postman Runner
+and the automatic fresh-database check.
 ## M3 · Gameplay
 
 ## M4 · Automated tests and server preparation

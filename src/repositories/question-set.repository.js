@@ -1,7 +1,7 @@
 'use strict';
 
 const { Op } = require('sequelize');
-const { QuestionSet } = require('../models');
+const { sequelize, QuestionSet, Session } = require('../models');
 const { toOffset } = require('../utils/paginate');
 
 function findAllByHost(hostId, options = {}) {
@@ -13,7 +13,6 @@ function findAllByHost(hostId, options = {}) {
     order = 'asc',
   } = options;
 
-  // Every query stays restricted to the logged-in host.
   const where = { host_id: hostId };
 
   if (q) {
@@ -27,17 +26,11 @@ function findAllByHost(hostId, options = {}) {
     ];
   }
 
-  if (subject) {
-    where.subject = subject;
-  }
-
-  if (grade_level) {
-    where.grade_level = grade_level;
-  }
+  if (subject) where.subject = subject;
+  if (grade_level) where.grade_level = grade_level;
 
   const sorting = [[sort, order.toUpperCase()]];
 
-  // Keep ordering stable when titles or creation dates match.
   if (sort !== 'question_set_id') {
     sorting.push(['question_set_id', 'ASC']);
   }
@@ -49,14 +42,31 @@ function findAllByHost(hostId, options = {}) {
   });
 }
 
-const findById = (id) => QuestionSet.findByPk(id);
+function findById(id, transaction, lock = false) {
+  const options = { transaction };
 
-const create = (data) => QuestionSet.create(data);
+  if (lock) {
+    options.lock = transaction.LOCK.UPDATE;
+  }
 
-const update = (questionSet, changes) =>
-  questionSet.update(changes);
+  return QuestionSet.findByPk(id, options);
+}
 
-const remove = (questionSet) => questionSet.destroy();
+const withTransaction = work => sequelize.transaction(work);
+
+const hasSessions = async (id, transaction) =>
+  (await Session.count({
+    where: { question_set_id: id },
+    transaction,
+  })) > 0;
+
+const create = data => QuestionSet.create(data);
+
+const update = (questionSet, changes, transaction) =>
+  questionSet.update(changes, { transaction });
+
+const remove = (questionSet, transaction) =>
+  questionSet.destroy({ transaction });
 
 module.exports = {
   findAllByHost,
@@ -64,4 +74,6 @@ module.exports = {
   create,
   update,
   remove,
+  withTransaction,
+  hasSessions,
 };

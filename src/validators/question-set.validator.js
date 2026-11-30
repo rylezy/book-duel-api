@@ -17,7 +17,7 @@ const idParam = [
 const listRules = [
   ...pageRules,
 
-  ...sortRules([
+  ...sortRules([ 
     'question_set_id',
     'title',
     'created_at',
