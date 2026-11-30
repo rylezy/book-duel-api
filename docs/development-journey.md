@@ -404,6 +404,22 @@ Actual results:
   48 passed; 5 failed. All documentation checks passed.
 - Remaining work: live deployment and portfolio documents.
 
+### Week 15 — Live deployment verification — 2026-12-01
+
+- Deployed Book Duel API and PostgreSQL using the Render Blueprint.
+- Verified the live API and database through the health endpoint.
+- Verified administrator login and promotion of a registered PLAYER to HOST.
+- Ran the live Postman smoke collection with 22 requests.
+- Both players answered the question and completed the game naturally.
+- Verified the tied leaderboard and completed game in Hub results.
+- Verified that Hub results reject requests without the Hub key.
+
+Actual result: 68 tests passed, 0 failed, 0 errors.
+Runner duration: 7.673 seconds.
+Average response time: 252 ms.
+
+Live API: https://book-duel-rylezy.onrender.com/api/v1
+
 ## M6 · The SE1 portfolio and the release
 
 ## M7 · The Test Report

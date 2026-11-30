@@ -221,3 +221,55 @@ shared ranks and completed Hub results.
 
 The minimum required line coverage is 60%.
 The HTML coverage report is at coverage/lcov-report/index.html.
+
+## Live API
+
+Live API: https://book-duel-rylezy.onrender.com/api/v1
+
+- Health: https://book-duel-rylezy.onrender.com/api/v1/health
+- Swagger UI: https://book-duel-rylezy.onrender.com/api/v1/docs/
+- OpenAPI JSON: https://book-duel-rylezy.onrender.com/api/v1/openapi.json
+
+[![Automatic check](https://github.com/rylezy/book-duel-api/actions/workflows/check.yml/badge.svg)](https://github.com/rylezy/book-duel-api/actions/workflows/check.yml)
+
+## Deploying to Render
+
+The repository includes `render.yaml` for deploying the Node.js API
+and its PostgreSQL database through a Render Blueprint.
+
+1. Merge the intended changes into `main`.
+2. In Render, select New → Blueprint and connect this repository.
+3. Select branch `main` and Blueprint path `render.yaml`.
+4. Enter HUB_API_KEY, CORS_ORIGINS, ADMIN_SCHOOL_ID, and ADMIN_PASSWORD.
+5. Deploy the Blueprint and inspect the service logs.
+6. Open the live health endpoint and confirm that database is "up".
+
+Render supplies the database connection through DATABASE_URL.
+The configured startup command is:
+
+    npm run start:render
+
+This runs migrations, creates the first administrator when absent,
+and starts the API. An existing administrator remains unchanged.
+Production startup does not load demonstration seed data.
+
+Use the administrator credentials entered in Render to log in.
+New registrations receive PLAYER access; an administrator promotes
+the intended host account.
+
+### Live deployment verification
+
+The separate Render smoke collection performs 22 requests covering
+administrator login, registration, host promotion, question creation,
+session creation, two-player gameplay, leaderboard results, and Hub
+authentication.
+
+Verified result: 68 tests passed, 0 failed, 0 errors.
+
+Run the collection with these private environment variables:
+
+- liveAdminSchoolId
+- liveAdminPassword
+- liveHubKey
+
+Each run creates fresh demonstration accounts and one completed game.
