@@ -333,6 +333,30 @@ Fresh-database verification:
 - Overall checker: 40 passed, 10 failed.
 - Remaining failures concern automated tests, CORS,
   documentation, deployment, and portfolio requirements.
+
+I configured CORS, Helmet, proxy support, DATABASE_URL,
+optional database SSL, and production startup.
+
+Production startup runs migrations, creates the first
+administrator, and starts the API without running seeders.
+Production admin credentials will come from Render's dashboard.
+
+I rehearsed startup using:
+- Separate database: book_duel_rehearsal
+- NODE_ENV: production
+- Connection through DATABASE_URL
+- Port: 3002
+
+Results:
+- All migrations ran successfully on the empty database.
+- The administrator was created.
+- GET /api/v1/health returned 200 with database "up".
+- Administrator login returned 200 with role ADMIN.
+- A second startup ran no new migrations and preserved
+  the existing administrator.
+
+I also replaced the Render Blueprint placeholders.
+Actual Render deployment is still pending.
 ## M4 · Automated tests and server preparation
 
 ## M5 · API documentation and deployment
