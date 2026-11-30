@@ -4,14 +4,19 @@ const { Router } = require('express');
 const requireUser = require('../middlewares/require-user');
 const validate = require('../middlewares/validate');
 const { roleRules } = require('../validators/auth.validator');
+const { listRules } = require('../validators/user.validator');
 const controller = require('../controllers/user.controller');
 
 const router = Router();
 
-// Check permissions before validating inputs.
 router.use(requireUser('ADMIN'));
 
-router.get('/', controller.list);
+router.get(
+  '/',
+  listRules,
+  validate,
+  controller.list
+);
 
 router.patch(
   '/:id/role',

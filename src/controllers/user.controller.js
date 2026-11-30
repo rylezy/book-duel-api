@@ -2,10 +2,16 @@
 
 const { matchedData } = require('express-validator');
 const userService = require('../services/user.service');
+const { envelope } = require('../utils/paginate');
 
 async function list(req, res) {
-  const users = await userService.list();
-  res.status(200).json(users);
+  const options = matchedData(req, {
+    locations: ['query'],
+  });
+
+  const { rows, count } = await userService.list(options);
+
+  res.status(200).json(envelope(rows, count, options));
 }
 
 async function changeRole(req, res) {

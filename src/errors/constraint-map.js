@@ -36,4 +36,9 @@ module.exports = {
     code: 'NICKNAME_TAKEN',
     message: 'That nickname is already used in this game.',
   },
+  uq_question_position: {
+  status: 409,
+  code: 'QUESTION_POSITION_TAKEN',
+  message: 'That question position is already occupied in this set.',
+  },
 };

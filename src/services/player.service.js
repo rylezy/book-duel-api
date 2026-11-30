@@ -48,9 +48,13 @@ async function join(code, nickname, user) {
   }
 }
 
-async function list(code) {
+async function list(code, options = {}) {
   const session = await sessionService.findOrFail(code);
-  return playerRepository.listBySession(session.session_id);
+
+  return playerRepository.listBySession(
+    session.session_id,
+    options
+  );
 }
 
 module.exports = { join, list };
