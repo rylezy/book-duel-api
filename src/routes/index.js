@@ -5,7 +5,10 @@ const currentUser = require('../middlewares/current-user');
 
 const router = Router();
 
-// Hub endpoints have their own access rules.
+// Public API documentation.
+router.use(require('./docs.routes'));
+
+// Hub endpoints use their own access rules.
 router.use('/health', require('./health.routes'));
 router.use('/game-info', require('./game-info.routes'));
 router.use('/results', require('./results.routes'));
@@ -14,7 +17,7 @@ router.use('/results', require('./results.routes'));
 // /auth/me checks its own token.
 router.use('/auth', require('./auth.routes'));
 
-// Read the caller's token once for the remaining modules.
+// Resolve the caller for the remaining modules.
 router.use(currentUser);
 
 router.use('/users', require('./user.routes'));
