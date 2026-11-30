@@ -3,9 +3,10 @@
 All notable changes are listed newest first.
 
 Package version: 1.0.0.
-The Weeks 12–16 additions are pending publication in the final SE1 release.
 
-## [Unreleased]
+## [1.0.0] — 2026-12-01
+
+Final SE1 backend release.
 
 ### Weeks 15–16 — Documentation, deployment, and portfolio
 
@@ -93,7 +94,7 @@ The Weeks 12–16 additions are pending publication in the final SE1 release.
 - Refresh tokens and token-revocation logout are not implemented.
 - The SE2 browser frontend remains future work.
 
-## 1.0.0 — Weeks 10–11: Foundation
+### Weeks 10–11 — Foundation
 
 - Established the Node.js, Express, Sequelize, and PostgreSQL project.
 - Created the initial application structure and database migrations.
