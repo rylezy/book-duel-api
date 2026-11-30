@@ -1,7 +1,7 @@
 {
   "info": {
     "_postman_id": "33f4a000-4605-4c79-9ed1-dbffbad58eac",
-    "name": "Book Duel API - M2 Questions and Covers",
+    "name": "Book Duel API - M3 Gameplay",
     "description": "Run the complete collection from the login folder. All question-set requests are in one folder: Q01 creates the fixture, Q06 creates another set, QL01-QL09 check lists, and Q09 deletes the fixture last. Each list request carries its own assertions. This version has 71 requests and retains the existing authentication, session and player tests. User lists now return {data,meta}. Includes admin-only user paging, search, role filtering, sorting and validation checks. Player lists return {data,meta}. Adds a second player after P07, checks player paging, nickname search, elimination filtering, sorting and session isolation, then continues the existing game-state tests.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "59297732",
@@ -4084,6 +4084,28 @@
           "response": []
         },
         {
+          "name": "201 | GS00 Add a question for session tests",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets/{{sessionSetId}}/questions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"A book can have chapters.\",\"type\":\"true_false\",\"time_limit_sec\":60,\"choices\":[{\"text\":\"True\",\"is_correct\":true},{\"text\":\"False\",\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
           "name": "201 | S02 Create session",
           "event": [
             {
@@ -4126,6 +4148,38 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "201 | GS01 Seat one player for session tests",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{sessionCode}}/players",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nickname\":\"StartCheck\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         },
         {
           "name": "400 | S03 Invalid question set ID | VALIDATION_FAILED",
@@ -4411,6 +4465,41 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "201 | GS02 Create an empty session for isolation checks",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_set_id\":\"{{sessionSetId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.collectionVariables.set('isolationCode', pm.response.json().code);",
+                  "})();"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
@@ -5930,17 +6019,7 @@
             },
             "method": "GET",
             "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/sessions/{{sessionCode}}/players",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "sessions",
-                "{{sessionCode}}",
-                "players"
-              ]
-            }
+            "url": "{{baseUrl}}/sessions/{{isolationCode}}/players"
           },
           "response": []
         },
@@ -8250,6 +8329,1042 @@
             "method": "DELETE",
             "url": "{{baseUrl}}/question-sets/{{qbSetId}}"
           }
+        }
+      ]
+    },
+    {
+      "name": "08 Play a whole game",
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{hostToken}}",
+            "type": "string"
+          }
+        ]
+      },
+      "item": [
+        {
+          "name": "201 | GP01 Create gameplay set",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Gameplay {{runId}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.collectionVariables.set('gpSet', pm.response.json().id);",
+                  "pm.collectionVariables.set('gpSince', new Date().toISOString());",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "201 | GP02 Create question 1",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets/{{gpSet}}/questions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Book Duel question 1: books can have chapters.\",\"type\":\"true_false\",\"time_limit_sec\":60,\"choices\":[{\"text\":\"True\",\"is_correct\":true},{\"text\":\"False\",\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.collectionVariables.set('gpQ1', pm.response.json().question_id);",
+                  "pm.collectionVariables.set('gpC1', pm.response.json().choices[0].choice_id);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "201 | GP03 Create question 2",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/question-sets/{{gpSet}}/questions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"text\":\"Book Duel question 2: books can have chapters.\",\"type\":\"true_false\",\"time_limit_sec\":60,\"choices\":[{\"text\":\"True\",\"is_correct\":true},{\"text\":\"False\",\"is_correct\":false}]}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.collectionVariables.set('gpQ2', pm.response.json().question_id);",
+                  "pm.collectionVariables.set('gpC2', pm.response.json().choices[0].choice_id);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "201 | GP04 Create gameplay session",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_set_id\":\"{{gpSet}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.collectionVariables.set('gpCode', pm.response.json().code);",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 | GP05 Starting needs a player | NOT_ENOUGH_PLAYERS",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"playing\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 | GP06 Question before start | SESSION_NOT_PLAYING",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/question",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "201 | GP07 Join ReaderOne",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/players",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nickname\":\"ReaderOne\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "201 | GP08 Join ReaderTwo",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/players",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"nickname\":\"ReaderTwo\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 | GP09 Answer before start | SESSION_NOT_PLAYING",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 | GP10 Start gameplay",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"playing\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 | GP11 Read current question",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/question",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const b = pm.response.json();",
+                  "pm.test('Current question and round', () => pm.expect(b.question_id === Number(pm.collectionVariables.get('gpQ1')) && b.round_no === 1).to.eql(true));",
+                  "pm.test('Correctness is hidden', () => pm.expect(b.choices.every(c => !Object.prototype.hasOwnProperty.call(c, 'is_correct'))).to.eql(true));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "403 | GP12 Outsider cannot read | FORBIDDEN",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/question",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherHostToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "409 | GP13 Cannot skip | NOT_NEXT_QUESTION",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 | GP14 Wait for answers | ROUND_OPEN",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "403 | GP15 Only host advances | FORBIDDEN",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "403 | GP16 Outsider cannot answer | FORBIDDEN",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{otherHostToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 | GP17 Choice must belong to question | CHOICE_NOT_IN_QUESTION",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC2}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "409 | GP18 Answer current question only | NOT_CURRENT_QUESTION",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ2}}\",\"choice_id\":\"{{gpC2}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "400 | GP19 Client score rejected | VALIDATION_FAILED",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\",\"score\":99999}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "401 | GP20 Answer needs token | AUTH_REQUIRED",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "201 | GP21 First player answers question one",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test('Server awarded 100 points', () => pm.expect(pm.response.json().score_earned).to.eql(100));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 | GP22 Duplicate answer | ANSWER_ALREADY_SUBMITTED",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "201 | GP23 Second player answers question one",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test('Server awarded 100 points', () => pm.expect(pm.response.json().score_earned).to.eql(100));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | GP24 Advance to question two",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":2}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 | GP25 Read second question",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/question",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test('Second round', () => pm.expect(pm.response.json().round_no).to.eql(2));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 | GP26 Old question rejected | NOT_CURRENT_QUESTION",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ1}}\",\"choice_id\":\"{{gpC1}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "201 | GP27 First player answers question two",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ2}}\",\"choice_id\":\"{{gpC2}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test('Server awarded 100 points', () => pm.expect(pm.response.json().score_earned).to.eql(100));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "201 | GP28 Second player answers question two",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{secondPlayerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ2}}\",\"choice_id\":\"{{gpC2}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test('Server awarded 100 points', () => pm.expect(pm.response.json().score_earned).to.eql(100));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "409 | GP29 No question after last | NO_MORE_QUESTIONS",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_position\":3}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 | GP30 Finish after all questions",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\":\"ended\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "pm.test('Natural ending', () => pm.expect(pm.response.json().end_reason).to.eql('questions_ran_out'));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "200 | GP31 Tied leaderboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/leaderboard?limit=10"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const b = pm.response.json();",
+                  "pm.test('Two players share first place', () => pm.expect(b.meta.total === 2 && b.data.every(p => p.score === 200 && p.rank === 1 && p.is_winner)).to.eql(true));",
+                  "})();"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "400 | GP32 Invalid leaderboard limit | VALIDATION_FAILED",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/leaderboard?limit=51"
+          }
+        },
+        {
+          "name": "409 | GP33 Ended games reject answers | SESSION_NOT_PLAYING",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/sessions/{{gpCode}}/answers",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{playerToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"question_id\":\"{{gpQ2}}\",\"choice_id\":\"{{gpC2}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "200 | GP34 Finished game appears in Hub results",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/results?since={{gpSince}}",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "X-Hub-Key",
+                "value": "{{hubKey}}"
+              }
+            ]
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "(() => {",
+                  "const g = pm.response.json().results.find(g => g.session_code === pm.collectionVariables.get('gpCode'));",
+                  "pm.test('Both players completed the new game', () => pm.expect(Boolean(g) && g.players.length === 2 && g.players.every(p => p.completed && p.score === 200 && p.rank === 1)).to.eql(true));",
+                  "})();"
+                ]
+              }
+            }
+          ]
         }
       ]
     }
