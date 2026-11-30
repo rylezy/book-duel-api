@@ -273,3 +273,14 @@ Run the collection with these private environment variables:
 - liveHubKey
 
 Each run creates fresh demonstration accounts and one completed game.
+
+## SE1 portfolio
+
+- [Technical specification](docs/technical-spec.md)
+- [Data dictionary](docs/data-dictionary.md)
+- [API reference](docs/api-reference.md)
+- [User guide](docs/user-guide.md)
+- [SE2 frontend handoff](docs/se2-handoff.md)
+- [Diagrams and editable sources](docs/diagrams/README.md)
+- [Development journey](docs/development-journey.md)
+- [Changelog](CHANGELOG.md)

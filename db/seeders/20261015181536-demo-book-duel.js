@@ -57,10 +57,10 @@ module.exports = {
 
     // 4. seats: P1 5hp/200, P2 4hp/100, P3 4hp/100 (tie), P4 3hp/0 (did not complete)
     const seats = [
-      { sid: '2099-1001', nickname: 'Rina', hp: 5, score: 200, is_winner: true },
-      { sid: '2099-1002', nickname: 'Dale', hp: 4, score: 100, is_winner: false },
-      { sid: '2099-1003', nickname: 'Pao',  hp: 4, score: 100, is_winner: false },
-      { sid: '2099-1004', nickname: 'Lia',  hp: 3, score: 0,   is_winner: false },
+      { sid: '2099-1001', nickname: 'PageKnight', hp: 5, score: 200, is_winner: true },
+      { sid: '2099-1002', nickname: 'NovelScout', hp: 4, score: 100, is_winner: false },
+      { sid: '2099-1003', nickname: 'VerseMage', hp: 4, score: 100, is_winner: false },
+      { sid: '2099-1004', nickname: 'QuietReader', hp: 3, score: 0, is_winner: false },
     ];
     for (const s of seats) {
       await queryInterface.bulkInsert('session_players', [{
@@ -83,10 +83,10 @@ module.exports = {
 
     // 6. answers: [round, nickname, question, picked position or null, correct]
     const plan = [
-      [r1, 'Rina', q1, 0, true],  [r2, 'Rina', q2, 0, true],
-      [r1, 'Dale', q1, 0, true],  [r2, 'Dale', q2, 1, false],
-      [r1, 'Pao',  q1, 1, false], [r2, 'Pao',  q2, 0, true],
-      [r1, 'Lia',  q1, 1, false], [r2, 'Lia',  q2, null, false], // no answer
+      [r1, 'PageKnight', q1, 0, true],  [r2, 'PageKnight', q2, 0, true],
+      [r1, 'NovelScout', q1, 0, true],  [r2, 'NovelScout', q2, 1, false],
+      [r1, 'VerseMage', q1, 1, false],  [r2, 'VerseMage', q2, 0, true],
+      [r1, 'QuietReader', q1, 1, false], [r2, 'QuietReader', q2, null, false], // no answer
     ];
     for (const [r, nick, q, pos, ok] of plan) {
       const answered = pos !== null;

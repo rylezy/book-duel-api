@@ -1,0 +1,131 @@
+@startuml
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam dpi 150
+
+title Book Duel API - Gameplay Activity Diagram
+
+start
+
+:Host prepares a question set\nand its questions and choices;
+
+:Host creates a waiting session;
+:Server generates a six-digit join code;
+
+:Players log in and join;
+:Server assigns each new player\n5 HP and zero score;
+
+:Host requests game start;
+
+while (Missing questions or joined players?) is (yes)
+  :Reject start with NO_QUESTIONS\nor NOT_ENOUGH_PLAYERS;
+  :Host prepares a valid session setup;
+  :Host retries starting;
+endwhile (no)
+
+:Set session to playing;
+:Open the first round\nand calculate its deadline;
+
+
+repeat
+  :Players retrieve the current question;
+  :Server hides choice correctness;
+
+  :Accept valid answers before deadline;
+  note right
+    One answer per player per round.
+    Correct: +100 points, no damage.
+    Wrong: zero points, 1 damage.
+    Reject late, duplicate, invalid,
+    or eliminated-player submissions.
+  end note
+
+  :Host requests advancement\nor session ending;
+
+  if (Host requests ending?) then (yes)
+
+    if (Last round AND\nall active players answered\nor deadline expired within that last round?) then (yes)
+      :Resolve the final round;
+      :Record missing answers and apply\nup to 2 damage per missing player;
+      :Close the round;
+      :End session with\nquestions_ran_out;
+
+    else (no)
+      :Close the current round;
+      note right
+        An incomplete round closed before
+        its deadline is voided.
+        An expired round is resolved,
+        including timeout damage.
+      end note
+      :End session with host_ended;
+    endif
+
+  else (advance)
+
+    if (Another question exists?) then (yes)
+
+      if (Requested position is\nthe next round number?) then (yes)
+
+        if (All active players answered\nor deadline expired?) then (yes)
+          :Resolve the current round;
+          :Record missing answers and apply\nup to 2 damage per missing player;
+          :Update elimination flags;
+          :Close the round;
+
+          if (Multiple player seats and\nat most one player remains alive?) then (yes)
+            :End session with\nlast_player_standing;
+          else (no)
+            :Open the next round\nwith a new deadline;
+          endif
+
+        else (no)
+          :Return ROUND_OPEN;
+          :Keep the current round open;
+        endif
+
+      else (no)
+        :Return NOT_NEXT_QUESTION;
+        :Keep the current round open;
+      endif
+
+    else (no)
+      :Return NO_MORE_QUESTIONS;
+      :Host must request session ending;
+    endif
+  endif
+
+repeat while (Session still playing?) is (yes)
+->no;
+
+if (Natural ending?) then (yes)
+  :Mark surviving players with the\nhighest score as winners;
+else (host ended)
+  :Leave all winner flags false;
+endif
+
+:Store session ending reason\nand ending timestamp;
+:Expose the final leaderboard;
+
+:Hub reads finished results\nusing X-Hub-Key;
+
+:Determine completion from the\nending reason and submitted answers;
+note right
+  Completion requires a natural ending,
+  at least one non-voided round,
+  and a submitted choice for every
+  non-voided round.
+
+  Wrong submitted answers count.
+  Timeout records do not.
+end note
+
+:Rank completed players by score;
+:Return players and podium\nwith shared ranks for ties;
+
+stop
+
+@enduml

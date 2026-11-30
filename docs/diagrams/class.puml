@@ -1,0 +1,141 @@
+@startuml
+top to bottom direction
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam dpi 150
+
+title Book Duel API - Model Class Diagram
+
+class User {
+  +user_id: Integer
+  +school_id: String
+  +username: String
+  +full_name: String
+  +email: String
+  +password_hash: String
+  +role: String
+  +created_at: Date
+}
+
+class QuestionSet {
+  +question_set_id: Integer
+  +host_id: Integer
+  +title: String
+  +description: String
+  +subject: String
+  +grade_level: String
+  +cover_url: String
+  +created_at: Date
+}
+
+class Question {
+  +question_id: Integer
+  +question_set_id: Integer
+  +text: String
+  +type: String
+  +time_limit_sec: Integer
+  +position: Integer
+}
+
+class Choice {
+  +choice_id: Integer
+  +question_id: Integer
+  +text: String
+  +position: Integer
+  +is_correct: Boolean
+}
+
+class Session {
+  +session_id: Integer
+  +host_id: Integer
+  +question_set_id: Integer
+  +join_code: String
+  +status: String
+  +end_reason: String
+  +created_at: Date
+  +started_at: Date
+  +ended_at: Date
+}
+
+class "Player" as Player {
+  +session_player_id: Integer
+  +session_id: Integer
+  +user_id: Integer
+  +nickname: String
+  +hp: Integer
+  +score: Integer
+  +is_eliminated: Boolean
+  +is_winner: Boolean
+  +joined_at: Date
+}
+
+class Round {
+  +round_id: Integer
+  +session_id: Integer
+  +question_id: Integer
+  +round_no: Integer
+  +status: String
+  +is_voided: Boolean
+  +started_at: Date
+  +deadline_at: Date
+  +closed_at: Date
+}
+
+class Answer {
+  +answer_id: Integer
+  +round_id: Integer
+  +session_player_id: Integer
+  +choice_id: Integer
+  +is_correct: Boolean
+  +damage_taken: Integer
+  +score_earned: Integer
+  +answered_at: Date
+}
+
+User "1" -- "0..*" QuestionSet : owns
+User "1" -- "0..*" Session : hosts
+User "1" -- "0..*" Player : occupies
+
+QuestionSet "1" -- "0..*" Question : contains
+QuestionSet "1" -- "0..*" Session : used by
+
+Question "1" -- "0..*" Choice : offers
+Question "1" -- "0..*" Round : issued in
+
+Session "1" -- "0..*" Player : has seats
+Session "1" -- "0..*" Round : contains
+
+Round "1" -- "0..*" Answer : records
+Player "1" -- "0..*" Answer : receives
+Choice "0..1" -- "0..*" Answer : selected by
+
+note bottom of User
+  Roles: PLAYER, HOST, ADMIN.
+  Password hashes are excluded
+  from normal API responses.
+end note
+
+note bottom of Player
+  Maps to session_players.
+  One seat per account per session.
+  HP ranges from 0 to 5.
+end note
+
+note bottom of Answer
+  One answer per player per round.
+  choice_id and answered_at are
+  nullable for timeout records.
+end note
+
+legend bottom
+  Model attributes use conceptual application types.
+  Exact SQL types and nullability are in the data dictionary.
+  Multiplicities describe database relationships.
+  Services enforce additional gameplay rules.
+endlegend
+
+@enduml

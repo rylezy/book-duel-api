@@ -1,0 +1,118 @@
+@startuml
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam dpi 150
+hide footbox
+
+title Book Duel API - Submit Answer Sequence
+
+actor Player
+participant "HTTP Layer\nMiddleware and Controller" as HTTP
+participant "Gameplay Service" as Service
+participant "Repositories" as Repo
+database PostgreSQL as DB
+
+Player -> HTTP : POST /api/v1/sessions/{code}/answers\nBearer JWT, question_id, choice_id
+activate HTTP
+
+HTTP -> HTTP : Verify JWT
+
+break Missing or invalid token
+  HTTP --> Player : 401 AUTH_REQUIRED or INVALID_TOKEN
+end
+
+HTTP -> Repo : Find current account by token subject
+activate Repo
+Repo -> DB : SELECT account
+DB --> Repo : Account or no record
+Repo --> HTTP : Account lookup result
+deactivate Repo
+
+break Account no longer exists
+  HTTP --> Player : 401 INVALID_TOKEN
+end
+
+HTTP -> HTTP : Validate session code and body\nAllow only question_id and choice_id
+
+break Invalid input
+  HTTP --> Player : 400 VALIDATION_FAILED
+end
+
+HTTP -> Service : answer(code, validatedData, user)
+activate Service
+
+Service -> Repo : Begin transaction
+activate Repo
+Repo -> DB : BEGIN
+DB --> Repo : Transaction started
+Repo --> Service : Transaction
+deactivate Repo
+
+Service -> Repo : Find and lock session
+activate Repo
+Repo -> DB : SELECT session FOR UPDATE
+DB --> Repo : Session or no record
+Repo --> Service : Lookup result
+deactivate Repo
+
+alt Session does not exist
+  Service -> Repo : Roll back transaction
+  Repo -> DB : ROLLBACK
+  DB --> Repo : Rolled back
+  Repo --> Service : Rollback complete
+  Service --> HTTP : SESSION_NOT_FOUND
+  HTTP --> Player : 404 error envelope
+
+else Session exists
+  Service -> Repo : Read player seats, current round,\nexisting answers, and choices
+  activate Repo
+  Repo -> DB : SELECT required gameplay records
+  DB --> Repo : Gameplay records
+  Repo --> Service : Records
+  deactivate Repo
+
+  Service -> Service : Check playing state and membership\nCheck current question and duplicate answer\nCheck elimination, choice, and deadline
+
+  alt Gameplay rule rejects the answer
+    Service -> Repo : Roll back transaction
+    Repo -> DB : ROLLBACK
+    DB --> Repo : Rolled back
+    Repo --> Service : Rollback complete
+    Service --> HTTP : Application error
+    HTTP --> Player : 400, 403, or 409 error envelope
+
+  else Answer is allowed
+    Service -> Service : Calculate points and damage\nCorrect: 100 points, 0 damage\nWrong: 0 points, up to 1 damage
+
+    Service -> Repo : Save answer and update player\nwithin the same transaction
+    activate Repo
+    Repo -> DB : INSERT answer
+    DB --> Repo : Answer saved
+    Repo -> DB : Increment score and update HP\nUpdate elimination state
+    DB --> Repo : Player updated
+    Repo --> Service : Updated player values
+    deactivate Repo
+
+    Service -> Repo : Commit transaction
+    Repo -> DB : COMMIT
+    DB --> Repo : Committed
+    Repo --> Service : Commit complete
+
+    Service --> HTTP : question_id, score_earned,\ndamage_taken, score, hp
+    HTTP --> Player : 201 Created with answer result
+  end
+end
+
+deactivate Service
+deactivate HTTP
+
+note over Service, DB
+  An answer, its points, and its HP effects
+  are committed together.
+  Database write failures roll back the transaction.
+end note
+
+@enduml

@@ -1,0 +1,97 @@
+@startuml
+left to right direction
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontSize 14
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam dpi 150
+
+title Book Duel API - Use Case Diagram
+
+actor Guest
+actor Player
+actor Host
+actor Administrator as Admin
+actor "Library Game Hub" as Hub
+
+rectangle "Book Duel API" {
+
+  package "Accounts" {
+    usecase "Register an account" as Register
+    usecase "Log in" as Login
+    usecase "View current account" as Account
+  }
+
+  package "Player actions" {
+    usecase "Join or rejoin\na session" as Join
+    usecase "Read current question" as ReadQuestion
+    usecase "Submit an answer" as Answer
+    usecase "View session\nand leaderboard" as ViewGame
+  }
+
+  package "Host actions" {
+    usecase "Manage owned\nquestion sets" as Sets
+    usecase "Manage questions\nand choices" as Questions
+    usecase "Upload a cover image" as Cover
+    usecase "Create a session" as CreateGame
+    usecase "Start, advance,\nor end a session" as ControlGame
+  }
+
+  package "Administration" {
+    usecase "List accounts" as ListAccounts
+    usecase "Change another\naccount's role" as Roles
+  }
+
+  package "Hub integration" {
+    usecase "Read health and\ngame information" as Health
+    usecase "Read finished\ngame results" as Results
+  }
+}
+
+Guest -- Register
+Guest -- Login
+Guest -- ViewGame
+Guest -- Health
+
+Player -- Login
+Player -- Account
+Player -- Join
+Player -- ReadQuestion
+Player -- Answer
+Player -- ViewGame
+
+Host -- Login
+Host -- Account
+Host -- Sets
+Host -- Questions
+Host -- Cover
+Host -- CreateGame
+Host -- ControlGame
+Host -- ReadQuestion
+Host -- ViewGame
+
+Admin -- Login
+Admin -- Account
+Admin -- ListAccounts
+Admin -- Roles
+
+Hub -- Health
+Hub -- Results
+
+note right of Answer
+  Requires a seated player and JWT.
+  Server validates the question,
+  deadline, choice, and duplicates.
+end note
+
+note right of ControlGame
+  Requires the owning HOST.
+end note
+
+note right of Results
+  Requires X-Hub-Key.
+end note
+
+@enduml

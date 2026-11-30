@@ -1,0 +1,123 @@
+@startuml
+top to bottom direction
+
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam dpi 150
+
+title Book Duel API - Architecture Diagram
+
+rectangle "API Clients\nPostman and Swagger UI" as Clients
+rectangle "Library Game Hub" as Hub
+
+cloud "Render Hosting" {
+
+  node "Book Duel API\nNode.js and Express" {
+
+    component "HTTP Middleware\nHelmet, CORS, JSON parsing" as HTTP
+
+    component "Routes\n/api/v1" as Routes
+
+    component "JWT Processing\nCurrent account and access checks" as Auth
+
+    component "Hub Key Middleware\nX-Hub-Key verification" as HubAuth
+
+    component "Validators\nParameters, queries, request bodies" as Validators
+
+    component "Cover Upload Middleware\nMulter and image validation" as Upload
+
+    component "Controllers\nHTTP status and response mapping" as Controllers
+
+    component "Services\nOwnership and gameplay rules\nTransaction coordination" as Services
+
+    component "Repositories\nDatabase queries and persistence" as Repositories
+
+    component "Sequelize\nModels, associations,\nparameterized SQL" as ORM
+
+    component "Documentation Routes\nOpenAPI JSON and Swagger UI" as Docs
+
+    component "Shared Error Handler\nStandard error envelope" as Errors
+  }
+
+  database "PostgreSQL\nEight application tables" as DB
+
+  folder "Ephemeral Upload Storage\n/uploads/covers" as Covers
+
+  artifact "OpenAPI Specification\nsrc/docs/openapi.yaml" as Spec
+}
+
+Clients --> HTTP : HTTPS requests
+Hub --> HTTP : HTTPS requests\nX-Hub-Key for results
+
+HTTP --> Routes
+
+Routes --> Auth : Application routes
+Routes --> HubAuth : GET /results
+Routes --> Validators : Public JSON endpoints
+Routes --> Docs : /docs/ and /openapi.json
+
+Auth --> Validators : Authorized requests
+Auth --> Repositories : Read current account
+
+HubAuth --> Validators : Validate results query
+
+Validators --> Controllers : Validated data
+Validators --> Upload : Cover upload route
+Upload --> Controllers : Validated image
+Upload --> Covers : Store accepted file
+
+Controllers --> Services
+Services --> Repositories
+Repositories --> ORM
+ORM --> DB
+
+Services --> Covers : Replace or remove cover
+HTTP --> Covers : Serve public /uploads files
+
+Docs --> Spec : Read specification
+
+Auth ..> Errors : Authentication errors
+HubAuth ..> Errors : Hub authentication errors
+Validators ..> Errors : Invalid input
+Upload ..> Errors : Upload errors
+Controllers ..> Errors : Propagated failures
+Services ..> Errors : Business-rule errors
+Repositories ..> Errors : Database failures
+
+note bottom of DB
+  Tables:
+  users, question_sets, questions, choices,
+  sessions, session_players, rounds, answers.
+
+  Migrations define structure and constraints.
+end note
+
+note bottom of Covers
+  Uploaded files can disappear after
+  restart, redeployment, or spin-down.
+  Durable image storage is future work.
+end note
+
+note bottom of Services
+  The server calculates points, damage,
+  deadlines, ownership, and game endings.
+  Gameplay writes use transactions
+  and session locking.
+end note
+
+legend bottom
+  Solid arrows show request paths or dependencies.
+  Dotted arrows show error propagation.
+  Responses return through the HTTP layer.
+
+  Deployment startup:
+  migrations -> administrator setup -> API server
+
+  Production startup does not load demo seed data.
+  The SE2 browser frontend is future work.
+endlegend
+
+@enduml
