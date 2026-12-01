@@ -1,0 +1,162 @@
+npm notice run book-duel-api@1.0.0 test
+npm notice run jest --runInBand --coverage
+Preparing test database: book_duel_test
+Database book_duel_test is empty.
+
+[4mSequelize CLI [Node: 24.18.0, CLI: 6.6.5, ORM: 6.37.8][24m
+
+Loaded configuration file "src\config\database.js".
+Using environment "test".
+== 20261015174710-create-users: migrating =======
+== 20261015174710-create-users: migrated (0.070s)
+
+== 20261015175003-create-question-sets: migrating =======
+== 20261015175003-create-question-sets: migrated (0.030s)
+
+== 20261015175054-create-questions: migrating =======
+== 20261015175054-create-questions: migrated (0.031s)
+
+== 20261015175145-create-choices: migrating =======
+== 20261015175145-create-choices: migrated (0.027s)
+
+== 20261015175226-create-sessions: migrating =======
+== 20261015175226-create-sessions: migrated (0.035s)
+
+== 20261015175315-create-session-players: migrating =======
+== 20261015175315-create-session-players: migrated (0.037s)
+
+== 20261015175400-create-rounds: migrating =======
+== 20261015175400-create-rounds: migrated (0.036s)
+
+== 20261015175440-create-answers: migrating =======
+== 20261015175440-create-answers: migrated (0.039s)
+
+== 20261015175734-add-full-name-to-users: migrating =======
+== 20261015175734-add-full-name-to-users: migrated (0.012s)
+
+== 20261125091832-align-users-for-auth: migrating =======
+== 20261125091832-align-users-for-auth: migrated (0.018s)
+
+== 20261130000100-add-question-set-cover: migrating =======
+== 20261130000100-add-question-set-cover: migrated (0.013s)
+
+
+[4mSequelize CLI [Node: 24.18.0, CLI: 6.6.5, ORM: 6.37.8][24m
+
+Loaded configuration file "src\config\database.js".
+Using environment "test".
+== 20261015181536-demo-book-duel: migrating =======
+== 20261015181536-demo-book-duel: migrated (0.096s)
+
+== 20261125092619-demo-auth-accounts: migrating =======
+== 20261125092619-demo-auth-accounts: migrated (0.099s)
+
+PASS tests/api/gameplay.api.test.js (8.704 s)
+PASS tests/api/players.api.test.js
+PASS tests/api/sessions.api.test.js
+PASS tests/api/question-bank.api.test.js
+PASS tests/api/users.api.test.js
+PASS tests/api/auth.api.test.js
+PASS tests/api/docs.api.test.js
+PASS tests/api/example.hub.api.test.js
+PASS tests/unit/auth.service.test.js
+PASS tests/unit/question.service.test.js
+PASS tests/unit/gameplay.service.test.js
+PASS tests/unit/points-for.test.js
+PASS tests/unit/example.results.service.test.js
+-----------------------------|---------|----------|---------|---------|-----------------------------
+File                         | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s           
+-----------------------------|---------|----------|---------|---------|-----------------------------
+All files                    |   94.78 |    77.63 |   97.32 |   94.71 |                             
+ src                         |   95.65 |       75 |     100 |   95.65 |                             
+  app.js                     |   95.65 |       75 |     100 |   95.65 | 38                          
+ src/config                  |   64.51 |    44.82 |     100 |   63.33 |                             
+  database.js                |     100 |       50 |     100 |     100 | 23                          
+  env.js                     |   57.69 |    44.44 |     100 |      56 | 27,43-60                    
+  game-info.js               |     100 |      100 |     100 |     100 |                             
+ src/controllers             |   96.24 |    68.75 |   96.77 |   96.24 |                             
+  auth.controller.js         |     100 |      100 |     100 |     100 |                             
+  game-info.controller.js    |   66.66 |      100 |       0 |   66.66 | 4                           
+  gameplay.controller.js     |     100 |      100 |     100 |     100 |                             
+  health.controller.js       |     100 |       50 |     100 |     100 | 9-10                        
+  player.controller.js       |     100 |      100 |     100 |     100 |                             
+  question-set.controller.js |    92.3 |      100 |     100 |    92.3 | 78,115-116                  
+  question.controller.js     |     100 |      100 |     100 |     100 |                             
+  results.controller.js      |    87.5 |       50 |     100 |    87.5 | 9                           
+  session.controller.js      |     100 |      100 |     100 |     100 |                             
+  user.controller.js         |     100 |      100 |     100 |     100 |                             
+ src/errors                  |     100 |    76.92 |     100 |     100 |                             
+  app-error.js               |     100 |       80 |     100 |     100 | 16                          
+  constraint-map.js          |     100 |      100 |     100 |     100 |                             
+  db-errors.js               |     100 |       75 |     100 |     100 | 7                           
+ src/middlewares             |   93.26 |     86.2 |   93.33 |   93.87 |                             
+  current-user.js            |   90.47 |       70 |     100 |      95 | 21                          
+  error-handler.js           |   88.88 |    71.42 |     100 |   88.23 | 36-37                       
+  hub-key.js                 |     100 |      100 |     100 |     100 |                             
+  not-found.js               |     100 |      100 |     100 |     100 |                             
+  require-user.js            |     100 |      100 |     100 |     100 |                             
+  upload-cover.js            |   91.66 |    94.44 |   83.33 |   91.42 | 77,128-129                  
+  validate.js                |     100 |      100 |     100 |     100 |                             
+ src/models                  |     100 |      100 |     100 |     100 |                             
+  answer.js                  |     100 |      100 |     100 |     100 |                             
+  choice.js                  |     100 |      100 |     100 |     100 |                             
+  index.js                   |     100 |      100 |     100 |     100 |                             
+  player.js                  |     100 |      100 |     100 |     100 |                             
+  question-set.js            |     100 |      100 |     100 |     100 |                             
+  question.js                |     100 |      100 |     100 |     100 |                             
+  round.js                   |     100 |      100 |     100 |     100 |                             
+  session.js                 |     100 |      100 |     100 |     100 |                             
+  user.js                    |     100 |      100 |     100 |     100 |                             
+ src/repositories            |   95.56 |    55.76 |   93.87 |   95.68 |                             
+  gameplay.repository.js     |     100 |      100 |     100 |     100 |                             
+  health.repository.js       |     100 |      100 |     100 |     100 |                             
+  player.repository.js       |     100 |       70 |     100 |     100 | 22,26-27                    
+  question-set.repository.js |   96.77 |    46.66 |     100 |   96.29 | 35                          
+  question.repository.js     |   92.85 |    73.33 |   92.85 |    92.1 | 142-148                     
+  results.repository.js      |     100 |       50 |     100 |     100 | 88                          
+  session.repository.js      |    87.5 |      100 |   66.66 |     100 |                             
+  user.repository.js         |      90 |       30 |   83.33 |      90 | 8,50                        
+ src/routes                  |     100 |      100 |     100 |     100 |                             
+  auth.routes.js             |     100 |      100 |     100 |     100 |                             
+  docs.routes.js             |     100 |      100 |     100 |     100 |                             
+  game-info.routes.js        |     100 |      100 |     100 |     100 |                             
+  health.routes.js           |     100 |      100 |     100 |     100 |                             
+  index.js                   |     100 |      100 |     100 |     100 |                             
+  question-set.routes.js     |     100 |      100 |     100 |     100 |                             
+  question.routes.js         |     100 |      100 |     100 |     100 |                             
+  results.routes.js          |     100 |      100 |     100 |     100 |                             
+  session.routes.js          |     100 |      100 |     100 |     100 |                             
+  user.routes.js             |     100 |      100 |     100 |     100 |                             
+ src/security                |     100 |      100 |     100 |     100 |                             
+  password.js                |     100 |      100 |     100 |     100 |                             
+  token.js                   |     100 |      100 |     100 |     100 |                             
+ src/services                |   93.35 |    83.52 |   98.85 |   93.14 |                             
+  auth.service.js            |     100 |      100 |     100 |     100 |                             
+  gameplay.service.js        |   95.13 |    91.13 |     100 |   94.96 | 20,212,221,252,269,290,361  
+  health.service.js          |   83.33 |      100 |     100 |   83.33 | 10                          
+  player.service.js          |   82.14 |    66.66 |     100 |   81.48 | 18,24,31,44-45              
+  question-set.service.js    |   96.96 |       80 |   92.85 |   96.87 | 69                          
+  question.service.js        |   89.61 |    73.17 |     100 |   89.33 | 22,29,43,57,118,145,207,214 
+  results.service.js         |     100 |    92.85 |     100 |     100 | 30                          
+  session.service.js         |   88.88 |    66.66 |     100 |   88.88 | 21,43                       
+  user.service.js            |     100 |       80 |     100 |     100 | 7                           
+ src/utils                   |   89.47 |    88.88 |     100 |   88.88 |                             
+  cover-files.js             |   81.81 |    66.66 |     100 |      80 | 25-26                       
+  paginate.js                |     100 |      100 |     100 |     100 |                             
+  points-for.js              |     100 |      100 |     100 |     100 |                             
+ src/validators              |     100 |      100 |     100 |     100 |                             
+  auth.validator.js          |     100 |      100 |     100 |     100 |                             
+  gameplay.validator.js      |     100 |      100 |     100 |     100 |                             
+  list.validator.js          |     100 |      100 |     100 |     100 |                             
+  player.validator.js        |     100 |      100 |     100 |     100 |                             
+  question-set.validator.js  |     100 |      100 |     100 |     100 |                             
+  question.validator.js      |     100 |      100 |     100 |     100 |                             
+  session.validator.js       |     100 |      100 |     100 |     100 |                             
+  user.validator.js          |     100 |      100 |     100 |     100 |                             
+-----------------------------|---------|----------|---------|---------|-----------------------------
+
+Test Suites: 13 passed, 13 total
+Tests:       76 passed, 76 total
+Snapshots:   0 total
+Time:        19.325 s
+Ran all test suites.

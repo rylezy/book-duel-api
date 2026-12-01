@@ -13,10 +13,10 @@ const createRules = [
     .exists()
     .withMessage('question_set_id is required')
     .bail()
-    .isInt({ min: 1 })
+    .isInt({ min: 1, max: 2147483647 })
     .withMessage(
-      'question_set_id must be a positive whole number'
-    )
+      'question_set_id must be an integer from 1 to 2147483647'
+  )
     .toInt(),
 ];
 

@@ -49,7 +49,7 @@ npm run dev
 | DB_PASSWORD | (your own) | Database password. Never commit this. |
 | HUB_API_KEY | dev-hub-key | Key the Library Game Hub sends to read results. The library gives the real one at deployment. |
 
-## Endpoints (Hub Contract v1.2)
+##  Endpoints (Hub Contract v1.3).
 
 Base URL: `http://localhost:3001/api/v1`
 
@@ -87,7 +87,8 @@ A player completed the game if the game had at least one non-voided round and th
 
 ## Endpoints (Week 11)
 
-Send the school ID of a seeded account in the `X-Demo-User` header. This is a temporary stand-in for login (Week 12), not security.
+Log in through POST /api/v1/auth/login, then send the returned token as Authorization: Bearer <token> on protected requests.
+
 
 | X-Demo-User | Role | Use |
 |---|---|---|
@@ -118,7 +119,7 @@ Send the school ID of a seeded account in the `X-Demo-User` header. This is a te
 ### Differences from the lecture slides
 
 - Statuses are `waiting`, `playing`, `ended` (slides: LOBBY, RUNNING, CLOSED).
-- Roles are lowercase `host` and `player`. There is no admin role.
+- Roles are PLAYER, HOST, and ADMIN. Registration always creates a PLAYER account; an administrator can change account roles.
 - The code field is `join_code` and the set key is `question_set_id`.
 - Nickname is 2 to 20 characters, question set title is 3 to 80.
 - Maximum 10 players per game, a constant in `player.service.js`.
