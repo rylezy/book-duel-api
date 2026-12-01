@@ -1,6 +1,6 @@
 # Test Report: Proving My API Works
 
-## 1. Build information
+## 1 · Build information
 
 | Item | Value |
 |---|---|
@@ -26,7 +26,7 @@
 | curl | 8.22.0 |
 | Browser | Brave; exact version was not recorded |
 
-The checked-out main branch and release tag v1.0.0 both resolved to
+At the recorded test checkpoint, main and release tag v1.0.0 both resolved to
 commit 65f1919250ce04ce3bf909bbdcb5ec5bff5df21e.
 
 The PostgreSQL version was read from the local server using
@@ -36,7 +36,7 @@ Report preparation continued on `feature/test-report`. Local Newman
 tooling added during report preparation is distinguished from the API
 release being evaluated.
 
-## 2. Test plan
+## 2 · Test plan
 
 ### 2.1 Scope
 
@@ -51,16 +51,16 @@ are outside this functional-testing scope.
 
 ### 2.2 Tools and environments
 
-| Tool | Version or service | Environment | Purpose |
-|---|---|---|---|
-| Postman manual requests | 12.39.1 | Local API and development database | Send requests individually and inspect responses. |
-| Postman Runner and Newman | Postman 12.39.1; Newman 6.2.3 | Local API after database reset | Execute the saved collection and its assertions. |
-| Jest unit tests | 30.5.2 | Mocked dependencies and pure functions | Check service rules, ranking, and scoring boundaries. |
-| Supertest HTTP tests | 7.3.2 | Express application and book_duel_test | Check middleware, routes, validation, and persistence together. |
-| Jest coverage | 30.5.2 | Test environment | Measure statements, branches, functions, and lines. |
-| Swagger UI | swagger-ui-express 5.0.1 | Local API | Exercise public and protected operations through the documentation. |
-| Browser and curl | Brave; curl 8.22.0 | Local and deployed API | Inspect authentication, CORS headers, malformed JSON, and live responses. |
-| GitHub Actions and Render | Hosted services | GitHub runner and deployed API | Verify clean-run checks and deployed behavior. |
+| # | Tool | Version | Environment | Used for |
+| --- | --- | --- | --- | --- |
+| 1 | Postman manual requests | 12.39.1 | Local API and development database | Send requests individually and inspect responses. |
+| 2 | Postman Runner and Newman | Postman 12.39.1; Newman 6.2.3 | Local API after database reset | Execute the saved collection and its assertions. |
+| 3 | Jest unit tests | 30.5.2 | Mocked dependencies and pure functions | Check service rules, ranking, and scoring boundaries. |
+| 4 | Supertest HTTP tests | 7.3.2 | Express application and book_duel_test | Check middleware, routes, validation, and persistence together. |
+| 5 | Jest coverage | 30.5.2 | Test environment | Measure statements, branches, functions, and lines. |
+| 6 | Swagger UI | swagger-ui-express 5.0.1 | Local API | Exercise public and protected operations through the documentation. |
+| 7 | Browser and curl | Brave; curl 8.22.0 | Local and deployed API | Inspect authentication, CORS headers, malformed JSON, and live responses. |
+| 8 | GitHub Actions and Render | Hosted services | GitHub runner and deployed API | Verify clean-run checks and deployed behavior. |
 
 A local automatic-check result is not treated as GitHub Actions evidence.
 Runner results are automated evidence, while the manual table records
@@ -98,7 +98,7 @@ Both players were marked completed and shared rank 1 with 100 points in session 
 
 Passwords, JWTs, and Hub keys are excluded from report evidence.
 
-## 3. Manual tests with Postman
+## 3 · Manual tests with Postman (tool 1)
 
 The following table records manually executed checks. IDs from the first
 manual workflow are specific to that run. Later checks used fresh IDs
@@ -107,7 +107,7 @@ saved automatically in environment variables.
 The supplemental workflow included setup and repeated checks; its
 44 requests are not presented as 44 additional unique features.
 
-| ID | Request | As whom | Input or condition | Expected | Actual | Result |
+| ID | Request (verb and URL) | As whom | Input or condition | Expected | Actual | Pass? |
 |---|---|---|---|---|---|---|
 | TC-01 | POST /auth/register | No token | New account requesting ADMIN. | 201; role PLAYER; no password fields. | 201; user_id 15; role PLAYER; no password fields. | Pass |
 | TC-02 | POST /auth/register | No token | Repeat school ID 2026-9301. | 409 SCHOOL_ID_TAKEN. | 409 SCHOOL_ID_TAKEN with readable message. | Pass |
@@ -179,21 +179,21 @@ Its subsequent read returned a null cover URL. After attaching one image,
 the replacement workflow passed. This was a request-setup issue and is
 not reported as an API implementation defect.
 
-## 4. Postman Runner and Newman
+## 4 · The whole collection: Runner and newman (tool 2)
 
 ### 4.1 Collection inventory
 
-| Folder | Requests |
-|---|---:|
-| 01 Log in - run this folder first | 5 |
-| 02 Accounts and permissions | 36 |
-| 03 Question sets | 18 |
-| 04 Sessions | 13 |
-| 05 Players | 33 |
-| 06 Questions and choices | 34 |
-| 07 Question-set covers | 20 |
-| 08 Play a whole game | 34 |
-| Total | 193 |
+| Folder | Requests | Tests (assertions) | Failed |
+| --- | --- | --- | --- |
+| 01 Log in - run this folder first | 5 | Not recorded | 0 |
+| 02 Accounts and permissions | 36 | Not recorded | 0 |
+| 03 Question sets | 18 | Not recorded | 0 |
+| 04 Sessions | 13 | Not recorded | 0 |
+| 05 Players | 33 | Not recorded | 0 |
+| 06 Questions and choices | 34 | Not recorded | 0 |
+| 07 Question-set covers | 20 | Not recorded | 0 |
+| 08 Play a whole game | 34 | Not recorded | 0 |
+| Total | 193 | 699 | 0 |
 
 ### 4.2 Execution results
 
@@ -257,20 +257,36 @@ committed collection files.
 The older M2 screenshot records a different historical collection run.
 It is not used as proof of the final 699-assertion result.
 
-## 5. Jest unit tests
+## 5 · Unit tests with Jest (tool 3)
 
 The five unit-test files contain 22 tests after expanding parameterized
 cases. These tests cover authentication, ranking, gameplay rejection,
 scoring boundaries, and question validation.
 
-| File | Test cases | Count |
-|---|---|---:|
-| auth.service.test.js | Unknown account, wrong password, valid login, registration | 4 |
-| example.results.service.test.js | Tied ranks, incomplete high scorer, zero-score tie, empty game | 4 |
-| gameplay.service.test.js | Unseated account, waiting game | 2 |
-| points-for.test.js | Timing, incorrect answer, negative time, invalid limit | 8 |
-| question.service.test.js | Four invalid question configurations | 4 |
-| Total | | 22 |
+| File | Test name | Function | Mocked | Input → expected |
+| --- | --- | --- | --- | --- |
+| tests/unit/auth.service.test.js | Unknown school ID receives the same login error | login | User repository; password helpers; token issuer; JWT config | Account absent → 401 INVALID_CREDENTIALS; no token issued. |
+| tests/unit/auth.service.test.js | Wrong password receives the same login error | login | User repository; password helpers; token issuer; JWT config | Password comparison false → same 401 code/message; no token issued. |
+| tests/unit/auth.service.test.js | Valid login returns a token without password fields | login | User repository; password helpers; token issuer; JWT config | Comparison true → safe account, mocked token, Bearer, 1h. |
+| tests/unit/auth.service.test.js | Registration ignores requested ADMIN role | register | User repository; password helpers; token issuer; JWT config | Requested ADMIN → hashed password stored; role PLAYER; hash omitted. |
+| tests/unit/example.results.service.test.js | Tied ranks | rankPlayers | Results repository | Completed scores 200, 100, 100, 0 → ranks 1, 2, 2, 4. |
+| tests/unit/example.results.service.test.js | Incomplete high scorer | rankPlayers | Results repository | Incomplete score 200; completed 100 → null rank; rank 1. |
+| tests/unit/example.results.service.test.js | Zero-score tie | rankPlayers | Results repository | Two completed scores 0 → both rank 1. |
+| tests/unit/example.results.service.test.js | Empty game | rankPlayers | Results repository | Empty player array → empty ranked array. |
+| tests/unit/gameplay.service.test.js | Reject unseated account | answer | Gameplay repository and transaction callback | Playing session; caller unseated → 403 FORBIDDEN; no writes. |
+| tests/unit/gameplay.service.test.js | Reject waiting game | answer | Gameplay repository and transaction callback | Waiting session → 409 SESSION_NOT_PLAYING; no player lookup or writes. |
+| tests/unit/points-for.test.js | Correct answer at 0 ms | pointsFor | None; pure function | 20-second limit, correct, 0 ms → 100 points. |
+| tests/unit/points-for.test.js | Correct answer at 10,000 ms | pointsFor | None; pure function | 20-second limit, correct, 10,000 ms → 100 points. |
+| tests/unit/points-for.test.js | Correct answer at 19,999 ms | pointsFor | None; pure function | 20-second limit, correct, 19,999 ms → 100 points. |
+| tests/unit/points-for.test.js | Correct answer at 20,000 ms | pointsFor | None; pure function | 20-second limit, correct, 20,000 ms → 0 points. |
+| tests/unit/points-for.test.js | Correct answer at 20,001 ms | pointsFor | None; pure function | 20-second limit, correct, 20,001 ms → 0 points. |
+| tests/unit/points-for.test.js | Wrong answer | pointsFor | None; pure function | 20-second limit, incorrect, 1,000 ms → 0 points. |
+| tests/unit/points-for.test.js | Negative elapsed time | pointsFor | None; pure function | Correct, -1 ms → 0 points. |
+| tests/unit/points-for.test.js | Invalid time limit | pointsFor | None; pure function | Correct, 0-second limit → 0 points. |
+| tests/unit/question.service.test.js | Two correct choices | create | Question repository create and transaction wrapper | Multiple choice; two correct choices → 400 VALIDATION_FAILED; no persistence. |
+| tests/unit/question.service.test.js | No correct choice | create | Question repository create and transaction wrapper | Multiple choice; no correct choice → 400 VALIDATION_FAILED; no persistence. |
+| tests/unit/question.service.test.js | Three choices | create | Question repository create and transaction wrapper | Multiple choice; three choices → 400 VALIDATION_FAILED; no persistence. |
+| tests/unit/question.service.test.js | Invalid true-false labels | create | Question repository create and transaction wrapper | True-false; Yes/No labels → 400 VALIDATION_FAILED; no persistence. |
 
 ### 5.1 Authentication service
 
@@ -380,22 +396,21 @@ generation when those operations are outside the rule being tested.
 Actual HTTP and persistence behavior is checked separately with
 Supertest.
 
-## 6. Supertest HTTP tests
+## 6 · HTTP tests with supertest (tool 4)
 
 The eight HTTP-test files contain 54 tests. A single test can send
 multiple requests, so this is a Jest test count, not an HTTP-request count.
 
-| Test file | Tests | Successful behavior | Rejected or boundary behavior |
-|---|---:|---|---|
-| auth.api.test.js | 8 | Registration returns 201 PLAYER without password fields; authenticated /auth/me returns 200. | Duplicate ID 409; weak password 400; wrong and unknown login 401 with identical bodies; missing or changed token 401; malformed JSON 400. |
-| docs.api.test.js | 5 | Public OpenAPI document and Swagger UI; 27 operations; resolvable references; separate JWT and Hub security definitions. | Checks that template branding and unresolved references are absent and operation IDs are unique. |
-| example.hub.api.test.js | 5 | Health 200 with database up; keyed results 200 with at least three podium entries; allowed CORS origin receives permission. | Unknown route 404; results without key 401; unlisted CORS origin receives no permission header. |
-| gameplay.api.test.js | 8 | Hidden correctness; correct scoring; two-player completion and tied ranks; question advancement; wrong-answer HP reduction; timeout resolution. | Wrong question 409; unrelated choice 400; duplicate answer 409; skipped or premature advancement 409; late answer 409; unauthorized or unseated requests 401/403; client score input 400. |
-| players.api.test.js | 5 | First join 201; rejoin 200 preserves seat; paging, nickname search, sorting, and elimination filtering. | Duplicate nickname 409; missing token 401; invalid nickname 400; new player after start 409. |
-| question-bank.api.test.js | 10 | Filtered set search; included questions; paginated question list; nested read, edit, delete; cover replacement and file cleanup. | Short title 400; missing set 404; invalid choices 400 without storage; ownership/role failures 403; in-use set edit 409; invalid uploads 400/413. |
-| sessions.api.test.js | 5 | Public session read; successful start after joining; owner can end a session. | No players 409; repeat start 409; other host ending 403; repeat ending 409; invalid set ID 400; missing set 404; empty set start 409. |
-| users.api.test.js | 8 | Administrator search/filter/paging; role change to HOST. | Player listing 403; no token 401; unsafe sort 400; changing own role 409; missing user 404; unknown role 400. |
-| Total | 54 | | |
+| File | Module | Success cases | Failure cases (status and code) |
+| --- | --- | --- | --- |
+| tests/api/auth.api.test.js | Accounts (8 tests) | Registration returns 201 PLAYER without password fields; authenticated /auth/me returns 200. | Duplicate ID 409; weak password 400; wrong and unknown login 401 with identical bodies; missing or changed token 401; malformed JSON 400. |
+| tests/api/docs.api.test.js | API documentation (5 tests) | Public OpenAPI document and Swagger UI; 27 operations; resolvable references; separate JWT and Hub security definitions. | Checks that template branding and unresolved references are absent and operation IDs are unique. |
+| tests/api/example.hub.api.test.js | Hub Contract and CORS (5 tests) | Health 200 with database up; keyed results 200 with at least three podium entries; allowed CORS origin receives permission. | Unknown route 404; results without key 401; unlisted CORS origin receives no permission header. |
+| tests/api/gameplay.api.test.js | Gameplay (8 tests) | Hidden correctness; correct scoring; two-player completion and tied ranks; question advancement; wrong-answer HP reduction; timeout resolution. | Wrong question 409; unrelated choice 400; duplicate answer 409; skipped or premature advancement 409; late answer 409; unauthorized or unseated requests 401/403; client score input 400. |
+| tests/api/players.api.test.js | Players and rejoin (5 tests) | First join 201; rejoin 200 preserves seat; paging, nickname search, sorting, and elimination filtering. | Duplicate nickname 409; missing token 401; invalid nickname 400; new player after start 409. |
+| tests/api/question-bank.api.test.js | Question bank and covers (10 tests) | Filtered set search; included questions; paginated question list; nested read, edit, delete; cover replacement and file cleanup. | Short title 400; missing set 404; invalid choices 400 without storage; ownership/role failures 403; in-use set edit 409; invalid uploads 400/413. |
+| tests/api/sessions.api.test.js | Sessions (5 tests) | Public session read; successful start after joining; owner can end a session. | No players 409; repeat start 409; other host ending 403; repeat ending 409; invalid set ID 400; missing set 404; empty set start 409. |
+| tests/api/users.api.test.js | Users and roles (8 tests) | Administrator search/filter/paging; role change to HOST. | Player listing 403; no token 401; unsafe sort 400; changing own role 409; missing user 404; unknown role 400. |
 
 The gameplay tests inspect persisted player scores and timeout answer
 records, rather than checking response status alone. Cover tests also
@@ -431,7 +446,7 @@ The complete captured command output is retained in:
 
 ![S6 — Jest suites and test totals](evidence/s6-jest-pass.png)
 
-## 7. Coverage analysis
+## 7 · Coverage (tool 5)
 
 ### 7.1 Overall coverage
 
@@ -472,7 +487,7 @@ The automatic checker and live curl request separately exercised
 These gaps identify additional testing opportunities; they do not
 by themselves establish defects.
 
-## 8. Swagger verification
+## 8 · Documentation against reality: Swagger UI (tool 6)
 
 Swagger UI was opened at:
 
@@ -482,12 +497,12 @@ The served OpenAPI document was available at:
 
 http://localhost:3001/api/v1/openapi.json
 
-| Check | Expected | Observed result |
-|---|---|---|
-| Execute GET /health without login. | 200; database up. | Passed. |
-| Execute GET /auth/me with authorization cleared. | 401 authentication error. | Passed. |
-| Execute POST /auth/login with valid host credentials. | 200; token and HOST account. | Passed. |
-| Authorize with the returned JWT and repeat GET /auth/me. | 200; account belonging to the token. | Passed. |
+| Operation | Documented responses | Actual response | Matches? | Fix made (if any) |
+| --- | --- | --- | --- | --- |
+| GET /health (public) | 200 when database is up; 503 when unavailable | 200; database up | Yes | None recorded. |
+| GET /auth/me (authorization cleared) | 401 without a valid token | 401 AUTH_REQUIRED | Yes | None recorded. |
+| POST /auth/login (valid host) | 200 with token and safe account | 200; token and HOST account | Yes | None recorded. |
+| GET /auth/me (after Authorize) | 200 with the token account | 200; expected account | Yes | None recorded. |
 
 The public/protected behavior matched the documented distinction between
 public operations and JWT-protected account access. Hub results use
@@ -500,26 +515,28 @@ exhaustively compared with every runtime response.
 
 ### Evidence
 
-![S8.1 — Public Swagger request](evidence/s8-swagger-public.png)
+![S8.1 — Swagger UI with Authorize](evidence/s8-swagger-public.png)
 
 ![S8.2 — Protected request without authorization](evidence/s8-swagger-protected-401.png)
 
 ![S8.3 — Protected request after authorization](evidence/s8-swagger-authorized-200.png)
 
+![S8.4 — Public health server response](evidence/s8-swagger-public (2).png)
+
 Tokens and passwords are excluded from the screenshots used in the report.
 
-## 9. Browser and curl checks
+## 9 · Security from outside: browser and curl (tool 7)
 
 ### 9.1 Results
 
-| ID | Check | Expected | Actual | Result |
-|---|---|---|---|---|
-| SEC-01 | GET /results without X-Hub-Key. | 401 HUB_KEY_REQUIRED. | Expected status and error. | Pass |
-| SEC-02 | GET /results with the configured local key. | 200; results response. | Expected successful response. | Pass |
-| SEC-03 | GET /health with Origin http://localhost:5173. | Matching Access-Control-Allow-Origin header. | 200 with Access-Control-Allow-Origin: http://localhost:5173. | Pass |
-| SEC-04 | GET /health with Origin https://unlisted.example. | No permission header for that origin. | 200 without Access-Control-Allow-Origin. | Pass |
-| SEC-05 | POST /auth/login containing only an opening JSON brace. | 400; standard error envelope. | 400 INVALID_JSON; readable message; no stack trace. | Pass |
-| SEC-06 | GET /auth/me using a JWT with one changed signature character. | 401 INVALID_TOKEN. | Valid token first returned 200; changed token returned 401 INVALID_TOKEN. | Pass |
+| ID | Check | Command or action | Expected | Actual |
+| --- | --- | --- | --- | --- |
+| SEC-01 | GET /results without X-Hub-Key. | curl -i http://localhost:3001/api/v1/results | 401 HUB_KEY_REQUIRED. | Expected status and error. Result: Pass. |
+| SEC-02 | GET /results with the configured local key. | curl -i http://localhost:3001/api/v1/results -H "X-Hub-Key: %REPORT_HUB_KEY%" | 200; results response. | Expected successful response. Result: Pass. |
+| SEC-03 | GET /health with Origin http://localhost:5173. | curl -i -H "Origin: http://localhost:5173" http://localhost:3001/api/v1/health | Matching Access-Control-Allow-Origin header. | 200 with Access-Control-Allow-Origin: http://localhost:5173. Result: Pass. |
+| SEC-04 | GET /health with Origin https://unlisted.example. | curl -i -H "Origin: https://unlisted.example" http://localhost:3001/api/v1/health | No permission header for that origin. | 200 without Access-Control-Allow-Origin. Result: Pass. |
+| SEC-05 | POST /auth/login containing only an opening JSON brace. | Send POST /auth/login with Content-Type application/json and a body containing only { . | 400; standard error envelope. | 400 INVALID_JSON; readable message; no stack trace. Result: Pass. |
+| SEC-06 | GET /auth/me using a JWT with one changed signature character. | Call GET /auth/me with a valid JWT, then repeat after changing one signature character. | 401 INVALID_TOKEN. | Valid token first returned 200; changed token returned 401 INVALID_TOKEN. Result: Pass. |
 
 ### 9.2 CORS interpretation
 
@@ -556,7 +573,7 @@ token. After changing one signature character, the request returned
 
 ![S9.6 — Changed JWT rejected](evidence/s9-changed-jwt.png)
 
-## 10. GitHub Actions and live deployment
+## 10 · Clean machine and live API: GitHub Actions and Render (tool 8)
 
 ### 10.1 GitHub Actions
 
@@ -595,7 +612,19 @@ the run URL identifies the original run for reference.
 
 ![Main-branch scorecard](evidence/s10-main-scorecard.png)
 
-### 10.2 Live health and identity
+### 10.2 Live smoke test
+
+| # | Step on the live API | Expected | Actual |
+| --- | --- | --- | --- |
+| 1 | GET /health; note first request after sleeping | 200; database up | 200; database up. Measured request 0.184335 s; cold start not established. |
+| 2 | GET /game-info | Own game, developer and version | slug book-duel; name Bookish; developer rylezy; version 1.0.0. |
+| 3 | Admin logs in; promotes a host | 200; 200 | Passed in the live smoke collection. |
+| 4 | Host creates a set and a game; two players join | 201 responses | Passed in the live smoke collection. |
+| 5 | Play to the end; close the game | Points awarded; 200 on close | Natural completion; two players shared first place with 100 points. |
+| 6 | GET /results with the live Hub key | Finished game with ranks | 200; completed players and shared rank 1 visible in live results. |
+
+### Live health and identity details
+
 
 | Check | Recorded result |
 |---|---|
@@ -626,7 +655,7 @@ triggered a sleeping service to start.
 
 ![Live Render results: HTTP 200 with completed players and shared ranks](evidence/s10-live-results.png)
 
-### 10.3 Live workflow
+### Live workflow details
 
 The Render smoke collection passed 68 assertions with zero failures
 and zero execution errors.
@@ -651,15 +680,23 @@ reported that the administrator already existed and left it unchanged.
 
 ![S10.6 — Live game information](evidence/s10-live-game-info.png)
 
-## 11. Defects, summary, and conclusion
+## 11 · Defects found, and the conclusion
 
-### 11.1 Verified implementation defects
+### 11.1 Defect log
 
-| ID | Found by (tool/test ID) | Defect and cause | Resolution | Fix commit | Verification |
-|---|---|---|---|---|---|
-| D01 | Code review and terminal inspection; no test ID recorded. | A game with no non-voided rounds could mark players completed because zero submitted answers equalled zero rounds. | Added a requirement for at least one non-voided round before completion can be true. | b8ba1ea | Inspected the query diff. The final automatic check passed results-contract checks. |
-| D02 | Code review and terminal inspection; no test ID recorded. | GET /openapi.json and GET /docs returned 404 because the documentation router was not mounted. | Registered the documentation router in the main API router and configured the Book Duel Swagger UI. | 6b514c9 | Inspected the route diff. The checker passed documentation checks and reported 27 operations; Swagger was exercised manually. |
-| D03 | Code review and terminal inspection; no test ID recorded. | The initial full_name migration contained empty up() and down() functions and did not add the column. | Implemented column creation, the non-empty-name constraint, and rollback logic. | 18e1623 | Inspected the implementation diff. The final checker passed migration, undo, and migration-again checks. |
+| # | Found by (tool, test ID) | What went wrong | Cause | Fix | Commit |
+| --- | --- | --- | --- | --- | --- |
+| D01 | Code review and terminal inspection; no test ID recorded. | Players could be marked completed in games with no non-voided rounds. | The query treated zero submitted answers equalling zero rounds as completion. | Added a requirement for at least one non-voided round before completion can be true. | b8ba1ea |
+| D02 | Code review and terminal inspection; no test ID recorded. | GET /openapi.json and GET /docs returned 404. | The main API router did not mount the documentation router. | Registered the documentation router in the main API router and configured the Book Duel Swagger UI. | 6b514c9 |
+| D03 | Code review and terminal inspection; no test ID recorded. | The full_name column was not added. | The migration up() and down() functions were empty. | Implemented column creation, the non-empty-name constraint, and rollback logic. | 18e1623 |
+
+Verification of the historical fixes:
+
+**D01:** Inspected the query diff. The final automatic check passed results-contract checks.
+
+**D02:** Inspected the route diff. The checker passed documentation checks and reported 27 operations; Swagger was exercised manually.
+
+**D03:** Inspected the implementation diff. The final checker passed migration, undo, and migration-again checks.
 
 The initial commit f11dc0c only created the empty migration file.
 It is not cited as the implementation fix.
@@ -668,6 +705,15 @@ The successful final checks provide broader verification, but they are
 not presented as dedicated regression tests for every historical defect.
 
 ### 11.2 Results summary
+
+| Tool | Cases | Passed | Failed | Known issue |
+| --- | --- | --- | --- | --- |
+| Postman manual | 50 cases | 50 | 0 recorded | Selected cases; not an exhaustive record of every possible input. |
+| Collection / newman | 193 requests; 699 assertions in each recorded run | 699 Runner; 699 Newman | 0 in each recorded run | Per-folder assertion totals were not recorded. |
+| Jest unit + supertest | 22 unit + 54 HTTP = 76 tests | 76 | 0 | Some configuration and game-info paths were not covered. |
+| Swagger, browser/curl, live | 4 Swagger scenarios; 6 security checks; 68 live assertions | All recorded scenarios/checks; 68 live assertions | 0 recorded | Cold-start condition and load capacity were not established. |
+
+### Additional recorded measurements
 
 | Verification activity | Recorded outcome |
 |---|---|
@@ -688,36 +734,23 @@ not presented as dedicated regression tests for every historical defect.
 These totals are not added into one grand total because they measure
 different things and overlap in the behavior exercised.
 
-### 11.3 Limitations
+### 11.3 Conclusion
+
+The tested API is ready to serve as the backend for SE2 frontend integration within its documented limits. The recorded Jest run passed 76 tests with 94.71% line coverage, while the local Postman collection passed 699 assertions. The live Render smoke test also passed 68 assertions, and live results showed completed players with shared ranks. Load capacity and concurrency behavior remain unverified, and some configuration paths are not covered by Jest. The biggest hosting risks are the free database's expiry and the loss of uploaded cover files on ephemeral storage. The first additional test I would add would verify configuration handling for valid and invalid DATABASE_URL values.
+
+**Limitations supporting this conclusion**
 
 The exact Brave version, absolute CI start time, and per-folder Postman assertion totals were not recorded.
 
-The live request time was measured, but a cold-start condition was not
-established. The report therefore does not claim a measured cold-start
-duration.
+The live request time was measured, but a cold-start condition was not established. The report therefore does not claim a measured cold-start duration.
 
-Some configuration paths and the game-info controller response were not
-executed by Jest. The report also does not establish load capacity,
-exhaustive concurrency safety, or durable storage for uploaded images.
+Some configuration paths and the game-info controller response were not executed by Jest. The report also does not establish load capacity, exhaustive concurrency safety, or durable storage for uploaded images.
 
-The manual table is a record of selected individually sent checks.
-Behavior covered only through automated tests is identified as such
-rather than represented as additional manual executions.
+The manual table is a record of selected individually sent checks. Behavior covered only through automated tests is identified as such rather than represented as additional manual executions.
 
-### 11.4 Conclusion
+---
 
-The tested API is ready to serve as the backend for SE2 frontend integration within its documented limits. The recorded Jest run passed 76 tests with 94.71% line coverage, while the local Postman collection passed 699 assertions. The live Render smoke test also passed 68 assertions, and live results showed completed players with shared ranks. Load capacity and concurrency behavior remain unverified, and some configuration paths are not covered by Jest. The biggest hosting risks are the free database’s expiry and the loss of uploaded cover files on ephemeral storage. The first additional test I would add would verify configuration handling for valid and invalid DATABASE_URL values.
+I confirm that every result and screenshot in this report comes from my own build and my own screen.
 
-### 11.5 Authenticity statement
-
-This report identifies the commands, test sources, screenshots, and
-commit diffs used to support its results. Unrecorded details and
-testing limitations are stated explicitly. Screenshots containing
-credentials or tokens are excluded or redacted before submission.
-
-Prepared by: Zirek Ryle D. Gernale
-
-Report date: 2026-12-01
-
-The student must review the report against the original evidence before
-signing or submitting it.
+Name: Zirek Ryle D. Gernale  
+Date: 2026-12-01
