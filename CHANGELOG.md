@@ -2,7 +2,25 @@
 
 All notable changes are listed newest first.
 
-Package version: 1.0.0.
+Package version: 1.0.1.
+
+## [1.0.1] — 2026-12-01
+
+### Fixed
+- Reject session question-set IDs above PostgreSQL's integer range.
+
+### Added
+- Completed Test Report PDF and supporting evidence.
+- Newman as a development dependency.
+
+### Documentation
+- Corrected README authentication and role instructions.
+- Aligned the SE2 handoff coverage figure with recorded evidence.
+- Updated the development journey and clarified local versus GitHub checks.
+
+### Validation
+- 76 tests passed across 13 suites after the validator change.
+- All report image references resolved.
 
 ## [1.0.0] — 2026-12-01
 

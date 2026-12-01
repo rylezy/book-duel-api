@@ -1,4 +1,4 @@
-# API reference: Book Duel API 1.0.0
+# API reference: Book Duel API 1.0.1
 
 Generated from `src/docs/openapi.yaml` by `npm run docs:api`.
 

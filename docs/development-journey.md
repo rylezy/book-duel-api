@@ -652,6 +652,9 @@ verification results from planned work.
 - Date worked: 2026-12-01.
 - Branch: feature/test-report.
 - Status: In progress; final review and PDF export remain.
+- Status: Report finalized and merged through PR #12; v1.0.1 release preparation is in progress.
+- Report PR: https://github.com/rylezy/book-duel-api/pull/12
+- Report commits: 675c664 and a544b10.
 
 ### Work completed
 
@@ -679,6 +682,5 @@ and help draft revisions. I reviewed the suggested changes against
 my code and recorded evidence.
 
 ### Remaining work
-
-Complete the final review, export the revised PDF, commit the
-report and evidence, and merge the report branch after its check.
+Publish v1.0.1 after the release branch passes its check and is
+merged, verify the deployed version, and submit the final deliverables.
