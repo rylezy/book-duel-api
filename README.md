@@ -90,7 +90,7 @@ A player completed the game if the game had at least one non-voided round and th
 Log in through POST /api/v1/auth/login, then send the returned token as Authorization: Bearer <token> on protected requests.
 
 
-| X-Demo-User | Role | Use |
+| School ID | Role | Use |
 |---|---|---|
 | 2099-0001 | host | Owner of the seeded set |
 | 2099-0002 | host | Second host, for owner-rule tests |
