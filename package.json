@@ -1,6 +1,6 @@
 {
   "name": "book-duel-api",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Book Duel is a multiplayer trivia game where players answer questions, earn points, and manage their HP to outlast their opponents and become the last player standing.",
   "main": "src/server.js",
   "scripts": {

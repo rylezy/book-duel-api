@@ -5,7 +5,7 @@ openapi: 3.0.3
 
 info:
   title: Book Duel API
-  version: 1.0.0
+  version: 1.0.1
   description: |
     Book Duel is a multiplayer quiz game. Hosts create question sets,
     manage sessions, and run timed questions. Players join using a
