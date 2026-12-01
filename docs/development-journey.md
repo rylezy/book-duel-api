@@ -528,7 +528,7 @@ The browser frontend must not contain the Hub key.
 Module week: 16  
 Recorded work date: 2026-12-01  
 Portfolio branch: feature/portfolio  
-Status: Portfolio verified; release publication not yet confirmed.  
+Status: Completed; v1.0.0 release published.
 Time spent: Not recorded.
 
 ### Goal
@@ -639,30 +639,46 @@ demonstration content.
 Documentation must describe the implemented system and distinguish actual
 verification results from planned work.
 
+### Release confirmation
+
+- Published release: v1.0.0.
+- Release commit: 65f1919.
+- Release link: https://github.com/rylezy/book-duel-api/releases/tag/v1.0.0
+- Main-branch GitHub Actions run #42 succeeded with 26 checks covering A–G.
+- The separate local checker recorded 55 passed checks covering A–O.
+
 ## M7 — Test report
 
-Module week: 17  
-Status: Pending.
+- Date worked: 2026-12-01.
+- Branch: feature/test-report.
+- Status: In progress; final review and PDF export remain.
 
-The test report has not yet been completed.
+### Work completed
 
-The next work is to follow the supplied CS313 Test Report Template,
-collect evidence for its required tools, and document actual defects,
-fixes, and verification results.
+Updated the report with a Jest mock and assertion, main-branch
+GitHub Actions evidence, live Render results, confirmed live player
+accounts, and a conclusion describing readiness and remaining risks.
 
-Previously recorded results and screenshots will support the report.
-Missing evidence will be collected through the relevant tool rather
-than replaced with invented results.
+### Problem and resolution
 
-## Latest recorded verification summary
+The original CI evidence showed the release-tag run. I captured
+main-branch run #42 for commit 65f1919 and updated the report.
+Its 26 checks cover A–G; the 55-check local result is recorded
+separately and is not presented as GitHub Actions evidence.
 
-- Automatic checker: 55 passed, 0 failed.
-- Jest: 76 tests across 13 files.
-- Source line coverage: 94.71%.
-- Main local Postman: 193 requests, 699 passing tests.
-- Live Render Postman: 22 requests, 68 passing tests, zero errors.
-- OpenAPI: 27 documented operations.
-- Database dictionary: eight application tables.
-- Portfolio: five documents and six diagrams.
-- Release publication: not yet confirmed.
-- Week 17 test report: pending.
+### Decision and reason
+
+I retained existing valid test evidence and collected the missing
+live results response. This avoided repeating completed tests while
+making the deployment evidence clearer.
+
+### AI assistance
+
+I used ChatGPT to review the rubric, identify documentation gaps,
+and help draft revisions. I reviewed the suggested changes against
+my code and recorded evidence.
+
+### Remaining work
+
+Complete the final review, export the revised PDF, commit the
+report and evidence, and merge the report branch after its check.

@@ -269,7 +269,7 @@ Avoid blindly repeating answer submissions or session-control operations.
 
 - Main local collection: 193 requests, 699 passing tests.
 - Jest after documentation work: 76 passing tests across 13 suites.
-- Earlier measured line coverage: 94.62%, from the 71-test checkpoint.
+- Recorded line coverage: 94.71%, from the 76-test coverage run documented in the test report.
 - OpenAPI documentation: 27 operations.
 - Live Render verification: 22 requests, 68 passing tests, zero errors.
 
