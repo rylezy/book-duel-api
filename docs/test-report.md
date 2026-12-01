@@ -690,8 +690,7 @@ different things and overlap in the behavior exercised.
 
 ### 11.3 Limitations
 
-The exact Brave version, absolute CI start time, per-folder Postman
-assertion totals.
+The exact Brave version, absolute CI start time, and per-folder Postman assertion totals were not recorded.
 
 The live request time was measured, but a cold-start condition was not
 established. The report therefore does not claim a measured cold-start
